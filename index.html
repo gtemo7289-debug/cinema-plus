@@ -17,7 +17,7 @@ nav a{color:#ddd;text-decoration:none;font-size:14px}
 .hero h1{font-size:34px;margin:0 0 12px}
 .hero p{color:#bbb;line-height:1.8}
 .hero strong{color:#e8b84c}
-.search{padding:20px 6%;display:flex;gap:10px}
+.search{padding:20px 6%}
 input{width:100%;padding:15px;border-radius:10px;border:1px solid #333;background:#171b24;color:white;font-size:15px;outline:none}
 .filters{padding:0 6% 20px;display:flex;gap:10px;flex-wrap:wrap}
 .filters button{background:#1a202b;color:white;border:1px solid #303746;padding:10px 17px;border-radius:20px;cursor:pointer}
@@ -26,17 +26,18 @@ section{padding:15px 6% 30px}
 .section-title{font-size:22px;margin-bottom:20px}
 .section-title span{color:#e8b84c}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:17px}
-.card{background:#151a23;border-radius:12px;overflow:hidden;transition:.2s;cursor:pointer;border:1px solid #252b36}
+.card{background:#151a23;border-radius:12px;overflow:hidden;transition:.2s;border:1px solid #252b36}
 .card:hover{transform:translateY(-5px);border-color:#d5a43d}
-.poster{height:205px;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;background:linear-gradient(145deg,#303b50,#11151d);font-size:20px;font-weight:bold;color:#f4d58b}
+.poster{height:205px;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;background:linear-gradient(145deg,#303b50,#11151d);font-size:20px;font-weight:bold;color:#f4d58b;cursor:pointer}
 .card:nth-child(3n) .poster{background:linear-gradient(145deg,#633c36,#17151a)}
 .card:nth-child(3n + 1) .poster{background:linear-gradient(145deg,#284c50,#101820)}
 .info{padding:12px}
-.info h3{font-size:15px;margin:0 0 9px}
+.info h3{font-size:15px;margin:0 0 9px;cursor:pointer}
 .meta{font-size:12px;color:#aaa;display:flex;justify-content:space-between}
 .fav{margin-top:12px;width:100%;padding:8px;border:0;border-radius:7px;background:#252d39;color:#fff;cursor:pointer}
 .fav.saved{background:#72551c;color:#ffe19a}
 .empty{color:#aaa;padding:20px}
+.status{text-align:center;color:#aaa;padding:20px}
 footer{text-align:center;padding:30px;color:#777;background:#11151d;margin-top:30px}
 .modal{display:none;position:fixed;inset:0;background:#000c;align-items:center;justify-content:center;padding:20px;z-index:5}
 .modal-box{background:#171d28;border:1px solid #444;padding:25px;border-radius:15px;max-width:450px;width:100%}
@@ -45,6 +46,7 @@ footer{text-align:center;padding:30px;color:#777;background:#11151d;margin-top:3
 </style>
 </head>
 <body>
+
 <header>
  <div class="logo">CINEMA <span>PLUS</span></div>
  <nav>
@@ -67,21 +69,26 @@ footer{text-align:center;padding:30px;color:#777;background:#11151d;margin-top:3
 
 <div class="filters">
  <button class="active" onclick="setFilter('الكل',this)">الكل</button>
- <button onclick="setFilter('فيلم',this)">أفلام</button>
- <button onclick="setFilter('مسلسل',this)">مسلسلات</button>
- <button onclick="setFilter('كلاسيكي',this)">كلاسيكيات</button>
+ <button onclick="setFilter('movie',this)">أفلام</button>
+ <button onclick="setFilter('series',this)">مسلسلات</button>
 </div>
 
 <section id="movies">
- <h2 class="section-title">اكتشف <span>المحتوى المصري</span></h2>
- <div class="grid" id="catalog"></div>
- <p class="empty" id="empty" hidden>مفيش نتائج مطابقة للبحث.</p>
+ <h2 class="section-title">🎬 <span>الأفلام المصرية</span></h2>
+ <div class="grid" id="movieCatalog"></div>
+</section>
+
+<section id="series">
+ <h2 class="section-title">📺 <span>المسلسلات المصرية</span></h2>
+ <div class="grid" id="seriesCatalog"></div>
 </section>
 
 <section id="favorites">
  <h2 class="section-title">❤️ <span>المفضلة</span></h2>
  <div class="grid" id="favoriteList"></div>
 </section>
+
+<div class="status" id="status">جاري تحميل المحتوى...</div>
 
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
  <div class="modal-box">
@@ -90,28 +97,59 @@ footer{text-align:center;padding:30px;color:#777;background:#11151d;margin-top:3
  </div>
 </div>
 
-<footer>
- CINEMA PLUS © 2026 — منصة للسينما المصرية
-</footer>
+<footer>CINEMA PLUS © 2026 — منصة للسينما المصرية</footer>
 
 <script>
-const items=[
-{id:1,name:"الفيل الأزرق",type:"فيلم",year:2014,genre:"دراما وتشويق",desc:"طبيب نفسي يعود إلى عمله ويواجه قضية غامضة."},
-{id:2,name:"الناظر",type:"فيلم",year:2000,genre:"كوميديا",desc:"كوميديا مصرية عن مدرسة وعائلة الناظر."},
-{id:3,name:"إبراهيم الأبيض",type:"فيلم",year:2009,genre:"أكشن ودراما",desc:"حكاية درامية في عالم مليء بالصراعات."},
-{id:4,name:"عسل أسود",type:"فيلم",year:2010,genre:"كوميديا",desc:"شاب يعود إلى مصر بعد سنوات طويلة في الخارج."},
-{id:5,name:"الكبير أوي",type:"مسلسل",year:2010,genre:"كوميديا",desc:"مسلسل كوميدي عن عائلة الكبير."},
-{id:6,name:"جعفر العمدة",type:"مسلسل",year:2023,genre:"دراما",desc:"دراما اجتماعية عن العائلة والحياة."},
-{id:7,name:"لن أعيش في جلباب أبي",type:"مسلسل",year:1996,genre:"كلاسيكي",desc:"عمل درامي مصري من كلاسيكيات التلفزيون."},
-{id:8,name:"المال والبنون",type:"مسلسل",year:1993,genre:"كلاسيكي",desc:"حكاية اجتماعية عن المال والعائلة."},
-{id:9,name:"الإرهاب والكباب",type:"فيلم",year:1992,genre:"كلاسيكي",desc:"فيلم كوميدي اجتماعي مصري."},
-{id:10,name:"الكيت كات",type:"فيلم",year:1991,genre:"كلاسيكي",desc:"فيلم مصري اجتماعي شهير."},
-{id:11,name:"موضوع عائلي",type:"مسلسل",year:2021,genre:"كوميديا",desc:"أحداث عائلية في إطار كوميدي."},
-{id:12,name:"الاختيار",type:"مسلسل",year:2020,genre:"دراما",desc:"مسلسل درامي مصري."}
-];
-
+let items=[];
 let filter="الكل";
 let favorites=JSON.parse(localStorage.getItem("cinemaFavs")||"[]");
+
+async function loadMovies(){
+ const status=document.getElementById("status");
+ try{
+  const response=await fetch("./movies.json");
+  if(!response.ok) throw new Error("تعذر تحميل قاعدة البيانات");
+  const data=await response.json();
+  items=[...(data.movies||[]),...(data.series||[])];
+  status.textContent="تم تحميل "+items.length+" عمل من قاعدة البيانات بنجاح.";
+  render();
+ }catch(error){
+  status.textContent="حصلت مشكلة في تحميل البيانات. تأكد من وجود movies.json بجانب index.html.";
+  console.error(error);
+ }
+}
+
+function card(item){
+ const saved=favorites.includes(item.id);
+ return `<article class="card">
+ <div class="poster" onclick="openDetails(${item.id})">${item.title}</div>
+ <div class="info">
+ <h3 onclick="openDetails(${item.id})">${item.title}</h3>
+ <div class="meta"><span>${item.type==="movie"?"فيلم":"مسلسل"}</span><span>${item.year}</span></div>
+ <button class="fav ${saved?'saved':''}" onclick="toggleFav(${item.id})">${saved?'♥ في المفضلة':'♡ أضف للمفضلة'}</button>
+ </div></article>`;
+}
+
+function render(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ const filtered=items.filter(x=>{
+  const matchesFilter=filter==="الكل"||x.type===filter;
+  const matchesSearch=x.title.toLowerCase().includes(q)||(x.genre||"").toLowerCase().includes(q);
+  return matchesFilter&&matchesSearch;
+ });
+
+ document.getElementById("movieCatalog").innerHTML=
+ filtered.filter(x=>x.type==="movie").map(card).join("")||
+ '<p class="empty">لا توجد أفلام مطابقة.</p>';
+
+ document.getElementById("seriesCatalog").innerHTML=
+ filtered.filter(x=>x.type==="series").map(card).join("")||
+ '<p class="empty">لا توجد مسلسلات مطابقة.</p>';
+
+ document.getElementById("favoriteList").innerHTML=
+ items.filter(x=>favorites.includes(x.id)).map(card).join("")||
+ '<p class="empty">لسه مفيش عناصر في المفضلة.</p>';
+}
 
 function setFilter(value,btn){
  filter=value;
@@ -119,39 +157,31 @@ function setFilter(value,btn){
  btn.classList.add("active");
  render();
 }
-function card(item){
- const saved=favorites.includes(item.id);
- return `<article class="card">
- <div class="poster" onclick="openDetails(${item.id})">${item.name}</div>
- <div class="info">
- <h3 onclick="openDetails(${item.id})">${item.name}</h3>
- <div class="meta"><span>${item.type}</span><span>${item.year}</span></div>
- <button class="fav ${saved?'saved':''}" onclick="toggleFav(${item.id})">${saved?'♥ في المفضلة':'♡ أضف للمفضلة'}</button>
- </div></article>`;
-}
-function render(){
- const q=document.getElementById("search").value.trim().toLowerCase();
- const filtered=items.filter(x=>{
-  const matchesFilter=filter==="الكل"||x.type===filter||x.genre==="كلاسيكي";
-  const matchesSearch=x.name.toLowerCase().includes(q)||x.genre.toLowerCase().includes(q);
-  return matchesFilter&&matchesSearch;
- });
- document.getElementById("catalog").innerHTML=filtered.map(card).join("");
- document.getElementById("empty").hidden=filtered.length>0;
- document.getElementById("favoriteList").innerHTML=items.filter(x=>favorites.includes(x.id)).map(card).join("")||'<p class="empty">لسه مفيش عناصر في المفضلة.</p>';
-}
+
 function toggleFav(id){
  favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
  localStorage.setItem("cinemaFavs",JSON.stringify(favorites));
  render();
 }
+
 function openDetails(id){
  const x=items.find(item=>item.id===id);
- document.getElementById("details").innerHTML=`<h2>${x.name}</h2><p>النوع: ${x.type}</p><p>السنة: ${x.year}</p><p>التصنيف: ${x.genre}</p><p>${x.desc}</p><p style="color:#aaa">تفاصيل إضافية وروابط المشاهدة القانونية ستُضاف بعد تجهيز مصادر المحتوى.</p>`;
+ if(!x)return;
+ document.getElementById("details").innerHTML=`
+ <h2>${x.title}</h2>
+ <p>النوع: ${x.type==="movie"?"فيلم":"مسلسل"}</p>
+ <p>السنة: ${x.year}</p>
+ <p>التصنيف: ${x.genre||"غير محدد"}</p>
+ <p>${x.description||"لا توجد تفاصيل إضافية."}</p>
+ <p style="color:#aaa">سيتم إضافة معلومات وروابط قانونية عند توفرها.</p>`;
  document.getElementById("modal").style.display="flex";
 }
-function closeModal(){document.getElementById("modal").style.display="none"}
-render();
+
+function closeModal(){
+ document.getElementById("modal").style.display="none";
+}
+
+loadMovies();
 </script>
 </body>
 </html>
