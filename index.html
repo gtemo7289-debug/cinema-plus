@@ -1,191 +1,25 @@
 
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CINEMA PLUS | السينما المصرية</title>
-<style>
-:root{--gold:#f5b928;--bg:#07090e;--panel:#151923;--muted:#a5a9b2}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#fff;font-family:Tahoma,Arial,sans-serif}
-header{height:75px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;background:#090b10;border-bottom:1px solid #292d36;position:sticky;top:0;z-index:10}
-.logo{font-size:25px;font-weight:900;direction:ltr;color:white}
-.logo b{color:var(--gold)}
-nav{display:flex;gap:22px}
-nav a{color:#eee;text-decoration:none;font-size:14px}
-nav a:hover{color:var(--gold)}
-.hero{min-height:310px;padding:55px 7%;display:flex;align-items:center;background:radial-gradient(ellipse at 50% 50%,#53331b,#17100d 55%,#08090e 100%);text-align:center;justify-content:center}
-.hero-content{max-width:650px}
-.hero h1{font-size:clamp(32px,6vw,55px);margin:0 0 12px}
-.hero h1 span{color:var(--gold)}
-.hero p{color:#ddd;line-height:1.8}
-.hero button{background:var(--gold);border:0;border-radius:25px;padding:13px 25px;font-weight:bold;cursor:pointer}
-.tools{padding:22px 5%;display:flex;gap:12px;flex-wrap:wrap}
-.search{flex:1;min-width:200px;background:#171b24;border:1px solid #383e4b;border-radius:30px;padding:14px 20px;color:white;outline:none;font-size:15px}
-.filter{border:1px solid #383e4b;background:#171b24;color:white;padding:12px 22px;border-radius:25px;cursor:pointer}
-.filter.active,.filter:hover{background:var(--gold);color:#111;border-color:var(--gold)}
-section{padding:15px 5% 28px}
-.heading{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.heading h2{font-size:21px;margin:0}
-.heading span{color:var(--gold)}
-.heading:after{content:"";height:2px;width:55px;background:var(--gold);margin-right:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
-.card{background:var(--panel);border:1px solid #303541;border-radius:12px;overflow:hidden;transition:.2s}
-.card:hover{transform:translateY(-5px);border-color:var(--gold)}
-.poster{height:210px;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;font-size:23px;font-weight:bold;color:#ffe09a;background:linear-gradient(145deg,#704326,#1b1110 70%)}
-.card:nth-child(3n+1) .poster{background:linear-gradient(145deg,#34505a,#11151b)}
-.card:nth-child(3n+2) .poster{background:linear-gradient(145deg,#733d38,#151015)}
-.info{padding:12px}
-.info h3{font-size:15px;margin:0 0 10px;cursor:pointer}
-.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
-.fav{width:100%;margin-top:12px;background:#252b36;border:1px solid #414755;color:#fff;padding:9px;border-radius:20px;cursor:pointer}
-.fav.saved{color:#ffcf58;border-color:#96702b}
-.empty{color:var(--muted);padding:15px}
-.status{text-align:center;color:var(--muted);padding:15px}
-.modal{display:none;position:fixed;inset:0;background:#000d;z-index:20;align-items:center;justify-content:center;padding:20px}
-.modal-box{width:100%;max-width:440px;background:#171c27;border:1px solid #62502d;border-radius:16px;padding:24px}
-.modal-box h2{color:var(--gold)}
-.modal-box p{line-height:1.9;color:#ddd}
-.close{float:left;background:#333b49;color:white;border:0;padding:9px 14px;border-radius:8px;cursor:pointer}
-footer{text-align:center;background:#10141c;border-top:1px solid #42351e;padding:25px;color:#aaa}
-footer b{color:var(--gold)}
-@media(max-width:600px){
- header{height:auto;padding:16px 5%;align-items:flex-start;gap:14px;flex-direction:column}
- nav{gap:15px;flex-wrap:wrap}
- .hero{min-height:250px;padding:40px 6%}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
- .poster{height:175px;font-size:19px}
-}
-</style>
-</head>
-<body>
-
-<header>
- <div class="logo">CINEMA <b>PLUS</b></div>
- <nav>
-  <a href="#home">الرئيسية</a>
-  <a href="#movies">الأفلام</a>
-  <a href="#series">المسلسلات</a>
-  <a href="#favorites">❤️ المفضلة</a>
- </nav>
-</header>
-
-<div class="hero" id="home">
- <div class="hero-content">
-  <h1>عالم السينما <span>المصرية</span></h1>
-  <p>اكتشف أفلامك ومسلسلاتك المفضلة في مكان واحد</p>
-  <button onclick="document.getElementById('movies').scrollIntoView({behavior:'smooth'})">ابدأ الاستكشاف 🎬</button>
- </div>
-</div>
-
-<div class="tools">
- <input class="search" id="search" placeholder="ابحث عن فيلم أو مسلسل..." oninput="render()">
- <button class="filter active" onclick="setFilter('all',this)">الكل</button>
- <button class="filter" onclick="setFilter('movie',this)">أفلام</button>
- <button class="filter" onclick="setFilter('series',this)">مسلسلات</button>
-</div>
-
-<section id="movies">
- <div class="heading"><h2>🎬 <span>الأفلام المصرية</span></h2></div>
- <div class="grid" id="movieCatalog"></div>
-</section>
-
-<section id="series">
- <div class="heading"><h2>📺 <span>المسلسلات المصرية</span></h2></div>
- <div class="grid" id="seriesCatalog"></div>
-</section>
-
-<section id="favorites">
- <div class="heading"><h2>❤️ <span>قائمة المفضلة</span></h2></div>
- <div class="grid" id="favoriteList"></div>
-</section>
-
-<div class="status" id="status">جاري تحميل المحتوى...</div>
-
-<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
- <div class="modal-box">
-  <button class="close" onclick="closeModal()">إغلاق</button>
-  <div id="details"></div>
- </div>
-</div>
-
-<footer><b>CINEMA PLUS</b> © 2026 — عالم السينما المصرية</footer>
-
-<script>
-let items=[];
-let filter="all";
-let favorites=JSON.parse(localStorage.getItem("cinemaFavs")||"[]");
-
-async function loadMovies(){
- const status=document.getElementById("status");
- try{
-  const response=await fetch("./movies.json");
-  if(!response.ok)throw new Error("File not found");
-  const data=await response.json();
-  items=[...(data.movies||[]),...(data.series||[])];
-  status.textContent="تم تحميل "+items.length+" عمل بنجاح 🎬";
-  render();
- }catch(error){
-  status.textContent="تعذر تحميل قاعدة البيانات. تأكد من وجود movies.json بجانب index.html.";
- }
-}
-
 function makeCard(item){
  const saved=favorites.includes(item.id);
- return `<article class="card">
- <div class="poster" onclick="openDetails(${item.id})">${item.title}</div>
- <div class="info">
- <h3 onclick="openDetails(${item.id})">${item.title}</h3>
- <div class="meta"><span>${item.type==="movie"?"فيلم":"مسلسل"}</span><span>${item.year}</span></div>
- <button class="fav ${saved?"saved":""}" onclick="toggleFav(${item.id})">${saved?"♥ في المفضلة":"♡ أضف للمفضلة"}</button>
- </div></article>`;
-}
 
-function render(){
- const query=document.getElementById("search").value.trim().toLowerCase();
- const filtered=items.filter(item=>{
-  const typeMatch=filter==="all"||item.type===filter;
-  const textMatch=(item.title+" "+(item.genre||"")).toLowerCase().includes(query);
-  return typeMatch&&textMatch;
- });
- const movies=filtered.filter(x=>x.type==="movie");
- const series=filtered.filter(x=>x.type==="series");
- document.getElementById("movieCatalog").innerHTML=movies.map(makeCard).join("")||'<p class="empty">لا توجد أفلام مطابقة.</p>';
- document.getElementById("seriesCatalog").innerHTML=series.map(makeCard).join("")||'<p class="empty">لا توجد مسلسلات مطابقة.</p>';
- document.getElementById("favoriteList").innerHTML=items.filter(x=>favorites.includes(x.id)).map(makeCard).join("")||'<p class="empty">لم تضف أي أعمال للمفضلة بعد.</p>';
-}
+ return `
+ <article class="card">
+   <div class="poster">
+     ${item.image
+       ? `<img src="${item.image}" alt="${item.title}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+       : ""}
+     <span style="display:${item.image?'none':'flex'}">${item.title}</span>
+   </div>
 
-function setFilter(value,button){
- filter=value;
- document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
- render();
+   <div class="info">
+     <h3 onclick="openDetails(${item.id})">${item.title}</h3>
+     <div class="meta">
+       <span>${item.type==="movie"?"فيلم":"مسلسل"}</span>
+       <span>${item.year}</span>
+     </div>
+     <button class="fav ${saved?"saved":""}" onclick="toggleFav(${item.id})">
+       ${saved?"♥ في المفضلة":"♡ أضف للمفضلة"}
+     </button>
+   </div>
+ </article>`;
 }
-
-function toggleFav(id){
- favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
- localStorage.setItem("cinemaFavs",JSON.stringify(favorites));
- render();
-}
-
-function openDetails(id){
- const item=items.find(x=>x.id===id);
- if(!item)return;
- document.getElementById("details").innerHTML=`
- <h2>${item.title}</h2>
- <p>النوع: ${item.type==="movie"?"فيلم":"مسلسل"}</p>
- <p>سنة الإنتاج: ${item.year}</p>
- <p>التصنيف: ${item.genre||"غير محدد"}</p>
- <p>${item.description||"لا يوجد وصف متاح."}</p>`;
- document.getElementById("modal").style.display="flex";
-}
-
-function closeModal(){
- document.getElementById("modal").style.display="none";
-}
-
-loadMovies();
-</script>
-</body>
-</html>
