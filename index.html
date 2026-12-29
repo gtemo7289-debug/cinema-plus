@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CINEMA PLUS | سينما بلس</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101014;color:white;font-family:Arial,sans-serif}
+header{background:#19191f;padding:20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:bold;color:#e5b84b}
+nav a{color:white;text-decoration:none;margin:8px;font-size:14px}
+.hero{padding:65px 20px;text-align:center;background:linear-gradient(135deg,#27202c,#111116)}
+.hero h1{font-size:34px;color:#e5b84b}
+.hero p{color:#ccc;line-height:1.8}
+.search{width:90%;max-width:450px;padding:14px;border:1px solid #444;border-radius:10px;background:#222;color:white;margin-top:15px}
+section{padding:25px 15px}
+h2{color:#e5b84b}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.card{background:#202027;border-radius:12px;overflow:hidden}
+.poster{height:180px;background:linear-gradient(145deg,#423447,#17171d);display:flex;align-items:center;justify-content:center;font-size:42px}
+.card h3{padding:0 12px;font-size:16px}
+.card p{padding:0 12px;color:#aaa;font-size:13px}
+.card a{display:block;margin:12px;padding:10px;background:#c99b35;color:#111;text-align:center;text-decoration:none;border-radius:7px}
+footer{text-align:center;padding:25px;color:#999;background:#19191f}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">CINEMA PLUS 🎬</div>
+<nav><a href="#movies">الأفلام</a><a href="#series">المسلسلات</a></nav>
+</header>
+<div class="hero">
+<h1>عالم السينما بين يديك</h1>
+<p>اكتشف أحدث الأفلام والمسلسلات وتعرّف على عالم الترفيه</p>
+<input class="search" id="search" placeholder="ابحث عن فيلم أو مسلسل..." oninput="filterCards()">
+</div>
+<section id="movies">
+<h2>🎬 أحدث الأفلام</h2>
+<div class="grid" id="movieGrid">
+<div class="card"><div class="poster">🎥</div><h3>فيلم تجريبي</h3><p>فيلم جديد - معلومات وتفاصيل</p><a href="#">التفاصيل</a></div>
+<div class="card"><div class="poster">🍿</div><h3>فيلم سينمائي</h3><p>اكتشف قصة الفيلم وأبطاله</p><a href="#">التفاصيل</a></div>
+</div>
+</section>
+<section id="series">
+<h2>📺 المسلسلات</h2>
+<div class="grid">
+<div class="card"><div class="poster">📺</div><h3>مسلسل تجريبي</h3><p>تعرف على المواسم والحلقات</p><a href="#">التفاصيل</a></div>
+</div>
+</section>
+<footer>© 2026 CINEMA PLUS - جميع الحقوق محفوظة</footer>
+<script>
+function filterCards(){
+const q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.card').forEach(c=>{
+c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none';
+});
+}
+</script>
+</body>
+</html>
