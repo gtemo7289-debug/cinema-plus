@@ -3,193 +3,155 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#09090d">
-<title>CINEMA PLUS PRO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CINEMA PLUS | السينما المصرية</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
-:root{--bg:#09090d;--panel:#15151d;--gold:#e9bd68;--red:#e63946;--muted:#aaa}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:white;font-family:Cairo,sans-serif}
-header{height:72px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;background:#101016;border-bottom:1px solid #292933;position:sticky;top:0;z-index:10}
-.logo{font-size:23px;font-weight:900;color:var(--gold)}
-.logo span{color:var(--red)}
-nav{display:flex;gap:20px}
+body{margin:0;background:#090b10;color:#fff;font-family:Tahoma,Arial,sans-serif}
+header{padding:22px 6%;background:#11151d;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;border-bottom:1px solid #252a35}
+.logo{font-size:25px;font-weight:bold;color:#e8b84c}
+.logo span{color:#fff}
+nav{display:flex;gap:18px;flex-wrap:wrap}
 nav a{color:#ddd;text-decoration:none;font-size:14px}
-nav a:hover{color:var(--gold)}
-.hero{min-height:480px;display:flex;align-items:center;padding:60px 8%;background:linear-gradient(90deg,#09090d 0%,#09090dcc 48%,#09090d33),linear-gradient(0deg,#09090d,transparent 35%),url('https://image.tmdb.org/t/p/original/8b8R8l88Qje9dn9OE8PY05Nxl1X.jpg') center/cover}
-.hero-content{max-width:550px}
-.kicker{color:var(--gold);font-size:14px}
-.hero h1{font-size:48px;line-height:1.35;margin:14px 0}
-.hero p{color:#ddd;line-height:2}
-.btn{display:inline-block;background:var(--red);padding:12px 25px;border-radius:7px;color:white;text-decoration:none;font-weight:bold;border:0;cursor:pointer;font-family:inherit}
-.btn.secondary{background:#282833;margin-right:8px}
-main{padding:25px 5%}
-.searchbar{display:flex;gap:10px;margin-bottom:22px}
-.searchbar input{flex:1;min-width:0;background:var(--panel);border:1px solid #343440;padding:14px;color:white;border-radius:9px;font:inherit}
-.searchbar button{background:var(--gold);border:0;border-radius:9px;padding:0 18px;font:inherit;cursor:pointer}
-.filters{display:flex;gap:9px;overflow-x:auto;padding-bottom:18px}
-.filters button{white-space:nowrap;border:1px solid #353541;background:#171720;color:white;border-radius:25px;padding:8px 17px;font:inherit;cursor:pointer}
-.filters button.active{background:var(--gold);color:#111}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin:25px 0 17px}
-.section-title h2{font-size:21px;margin:0}
-.section-title h2:before{content:"";display:inline-block;width:4px;height:22px;background:var(--gold);margin-left:10px;vertical-align:middle}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:17px}
-.card{position:relative;background:var(--panel);border-radius:11px;overflow:hidden;border:1px solid #292933;cursor:pointer;transition:.25s}
-.card:hover{transform:translateY(-5px);border-color:var(--gold)}
-.card img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;background:#222}
-.card-info{padding:10px}
-.card-info h3{font-size:14px;margin:0 0 5px}
-.card-info p{font-size:12px;color:var(--muted);margin:0}
-.star{color:var(--gold);font-size:12px;margin-top:6px}
-.fav{position:absolute;top:8px;left:8px;background:#09090dcc;border:0;color:white;border-radius:50%;width:35px;height:35px;font-size:19px;cursor:pointer}
-.fav.saved{color:#ff5264}
-.status{text-align:center;color:var(--muted);padding:25px}
-.modal{display:none;position:fixed;inset:0;background:#000e;z-index:30;align-items:center;justify-content:center;padding:15px}
-.modal-box{background:#191923;border:1px solid #383844;border-radius:15px;padding:22px;max-width:550px;width:100%;max-height:90vh;overflow:auto}
-.modal-box img{width:120px;float:right;margin:0 0 12px 15px;border-radius:8px}
-.modal-box p{line-height:2;color:#ccc}
-.close{float:left;background:#333;color:white;border:0;padding:8px 13px;border-radius:7px;cursor:pointer}
-.modal-box a{color:var(--gold)}
-footer{text-align:center;border-top:1px solid #292933;padding:28px;color:#999;font-size:13px}
-footer strong{color:var(--gold)}
-@media(max-width:600px){
- header{padding:0 4%;height:62px}.logo{font-size:18px}nav{gap:10px}nav a{font-size:12px}
- .hero{min-height:370px;padding:35px 6%}.hero h1{font-size:34px}
- main{padding:20px 4%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-}
+.hero{padding:65px 7%;background:linear-gradient(90deg,#090b10,#171d29);min-height:250px}
+.hero h1{font-size:34px;margin:0 0 12px}
+.hero p{color:#bbb;line-height:1.8}
+.hero strong{color:#e8b84c}
+.search{padding:20px 6%;display:flex;gap:10px}
+input{width:100%;padding:15px;border-radius:10px;border:1px solid #333;background:#171b24;color:white;font-size:15px;outline:none}
+.filters{padding:0 6% 20px;display:flex;gap:10px;flex-wrap:wrap}
+.filters button{background:#1a202b;color:white;border:1px solid #303746;padding:10px 17px;border-radius:20px;cursor:pointer}
+.filters button.active,.filters button:hover{background:#d5a43d;color:#111}
+section{padding:15px 6% 30px}
+.section-title{font-size:22px;margin-bottom:20px}
+.section-title span{color:#e8b84c}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:17px}
+.card{background:#151a23;border-radius:12px;overflow:hidden;transition:.2s;cursor:pointer;border:1px solid #252b36}
+.card:hover{transform:translateY(-5px);border-color:#d5a43d}
+.poster{height:205px;display:flex;align-items:center;justify-content:center;text-align:center;padding:15px;background:linear-gradient(145deg,#303b50,#11151d);font-size:20px;font-weight:bold;color:#f4d58b}
+.card:nth-child(3n) .poster{background:linear-gradient(145deg,#633c36,#17151a)}
+.card:nth-child(3n + 1) .poster{background:linear-gradient(145deg,#284c50,#101820)}
+.info{padding:12px}
+.info h3{font-size:15px;margin:0 0 9px}
+.meta{font-size:12px;color:#aaa;display:flex;justify-content:space-between}
+.fav{margin-top:12px;width:100%;padding:8px;border:0;border-radius:7px;background:#252d39;color:#fff;cursor:pointer}
+.fav.saved{background:#72551c;color:#ffe19a}
+.empty{color:#aaa;padding:20px}
+footer{text-align:center;padding:30px;color:#777;background:#11151d;margin-top:30px}
+.modal{display:none;position:fixed;inset:0;background:#000c;align-items:center;justify-content:center;padding:20px;z-index:5}
+.modal-box{background:#171d28;border:1px solid #444;padding:25px;border-radius:15px;max-width:450px;width:100%}
+.modal-box h2{color:#e8b84c}
+.close{float:left;background:#343b48;color:white;border:0;padding:8px 12px;border-radius:7px;cursor:pointer}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">CINEMA <span>PLUS</span></div>
-<nav>
-<a href="#home">الرئيسية</a>
-<a href="#movies">الأفلام</a>
-<a href="#series">المسلسلات</a>
-<a href="#favorites">المفضلة ❤️</a>
-</nav>
+ <div class="logo">CINEMA <span>PLUS</span></div>
+ <nav>
+  <a href="#home">الرئيسية</a>
+  <a href="#movies">الأفلام</a>
+  <a href="#series">المسلسلات</a>
+  <a href="#favorites">المفضلة</a>
+ </nav>
 </header>
 
-<section class="hero" id="home">
-<div class="hero-content">
-<div class="kicker">✦ أهلاً بك في عالم السينما</div>
-<h1>كل حكاية تبدأ من هنا</h1>
-<p>اكتشف أحدث الأفلام والمسلسلات، تعرّف على الأبطال والقصص والتقييمات، وشاهد التريلرات الرسمية.</p>
-<a href="#movies" class="btn">اكتشف الآن</a>
-<a href="#favorites" class="btn secondary">مفضلتي ❤️</a>
+<div class="hero" id="home">
+ <h1>عالم السينما <strong>المصرية</strong></h1>
+ <p>اكتشف أفلامك ومسلسلاتك المصرية المفضلة في مكان واحد.</p>
+ <p>أهلاً بيك في CINEMA PLUS 🎬</p>
 </div>
+
+<div class="search">
+ <input id="search" placeholder="ابحث عن فيلم أو مسلسل..." oninput="render()">
+</div>
+
+<div class="filters">
+ <button class="active" onclick="setFilter('الكل',this)">الكل</button>
+ <button onclick="setFilter('فيلم',this)">أفلام</button>
+ <button onclick="setFilter('مسلسل',this)">مسلسلات</button>
+ <button onclick="setFilter('كلاسيكي',this)">كلاسيكيات</button>
+</div>
+
+<section id="movies">
+ <h2 class="section-title">اكتشف <span>المحتوى المصري</span></h2>
+ <div class="grid" id="catalog"></div>
+ <p class="empty" id="empty" hidden>مفيش نتائج مطابقة للبحث.</p>
 </section>
 
-<main>
-<div class="searchbar">
-<input id="search" placeholder="ابحث عن فيلم أو مسلسل..." oninput="searchItems()">
-<button onclick="searchItems()">بحث</button>
-</div>
-
-<div class="filters" id="filters">
-<button class="active" onclick="choose('all',this)">الكل</button>
-<button onclick="choose('28',this)">أكشن</button>
-<button onclick="choose('12',this)">مغامرة</button>
-<button onclick="choose('35',this)">كوميديا</button>
-<button onclick="choose('18',this)">دراما</button>
-<button onclick="choose('27',this)">رعب</button>
-<button onclick="choose('878',this)">خيال علمي</button>
-</div>
-
-<div class="section-title"><h2 id="movies">أشهر الأفلام</h2></div>
-<div class="grid" id="movieGrid"><div class="status">جاري تحميل الأفلام...</div></div>
-
-<div class="section-title"><h2 id="series">مسلسلات مميزة</h2></div>
-<div class="grid" id="seriesGrid"><div class="status">جاري تحميل المسلسلات...</div></div>
-
-<div class="section-title"><h2 id="favorites">قائمة المفضلة ❤️</h2></div>
-<div class="grid" id="favGrid"><div class="status">أضف أعمالك المفضلة من علامة القلب.</div></div>
-</main>
+<section id="favorites">
+ <h2 class="section-title">❤️ <span>المفضلة</span></h2>
+ <div class="grid" id="favoriteList"></div>
+</section>
 
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
-<div class="modal-box">
-<button class="close" onclick="closeModal()">إغلاق ✕</button>
-<div id="modalContent"></div>
-</div>
+ <div class="modal-box">
+  <button class="close" onclick="closeModal()">إغلاق</button>
+  <div id="details"></div>
+ </div>
 </div>
 
-<footer><strong>CINEMA PLUS PRO</strong><br>اكتشف عالم السينما بطريقتك.<br>© 2026 جميع الحقوق محفوظة</footer>
+<footer>
+ CINEMA PLUS © 2026 — منصة للسينما المصرية
+</footer>
 
 <script>
-const API_KEY="ضع_مفتاح_TMDB_هنا";
-const BASE="https://api.themoviedb.org/3";
-const IMG="https://image.tmdb.org/t/p/w500";
-let movies=[],series=[],favorites=JSON.parse(localStorage.getItem("cinemaFavs")||"[]"),genre="all",query="";
+const items=[
+{id:1,name:"الفيل الأزرق",type:"فيلم",year:2014,genre:"دراما وتشويق",desc:"طبيب نفسي يعود إلى عمله ويواجه قضية غامضة."},
+{id:2,name:"الناظر",type:"فيلم",year:2000,genre:"كوميديا",desc:"كوميديا مصرية عن مدرسة وعائلة الناظر."},
+{id:3,name:"إبراهيم الأبيض",type:"فيلم",year:2009,genre:"أكشن ودراما",desc:"حكاية درامية في عالم مليء بالصراعات."},
+{id:4,name:"عسل أسود",type:"فيلم",year:2010,genre:"كوميديا",desc:"شاب يعود إلى مصر بعد سنوات طويلة في الخارج."},
+{id:5,name:"الكبير أوي",type:"مسلسل",year:2010,genre:"كوميديا",desc:"مسلسل كوميدي عن عائلة الكبير."},
+{id:6,name:"جعفر العمدة",type:"مسلسل",year:2023,genre:"دراما",desc:"دراما اجتماعية عن العائلة والحياة."},
+{id:7,name:"لن أعيش في جلباب أبي",type:"مسلسل",year:1996,genre:"كلاسيكي",desc:"عمل درامي مصري من كلاسيكيات التلفزيون."},
+{id:8,name:"المال والبنون",type:"مسلسل",year:1993,genre:"كلاسيكي",desc:"حكاية اجتماعية عن المال والعائلة."},
+{id:9,name:"الإرهاب والكباب",type:"فيلم",year:1992,genre:"كلاسيكي",desc:"فيلم كوميدي اجتماعي مصري."},
+{id:10,name:"الكيت كات",type:"فيلم",year:1991,genre:"كلاسيكي",desc:"فيلم مصري اجتماعي شهير."},
+{id:11,name:"موضوع عائلي",type:"مسلسل",year:2021,genre:"كوميديا",desc:"أحداث عائلية في إطار كوميدي."},
+{id:12,name:"الاختيار",type:"مسلسل",year:2020,genre:"دراما",desc:"مسلسل درامي مصري."}
+];
 
-async function api(path){
- const response=await fetch(BASE+path+(path.includes("?")?"&":"?")+"api_key="+API_KEY+"&language=ar");
- if(!response.ok)throw new Error("API");
- return response.json();
+let filter="الكل";
+let favorites=JSON.parse(localStorage.getItem("cinemaFavs")||"[]");
+
+function setFilter(value,btn){
+ filter=value;
+ document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ render();
 }
-function card(item,type){
- const title=item.title||item.name||"بدون عنوان";
- const year=(item.release_date||item.first_air_date||"").slice(0,4);
- const image=item.poster_path?IMG+item.poster_path:"https://placehold.co/300x450/171922/e9bd68?text=CINEMA";
- const saved=favorites.some(x=>x.id===item.id&&x.type===type);
- return `<article class="card" onclick="details(${item.id},'${type}')">
- <button class="fav ${saved?"saved":""}" onclick="event.stopPropagation();toggleFav(${item.id},'${type}')">${saved?"♥":"♡"}</button>
- <img loading="lazy" src="${image}" alt="${title}" onerror="this.src='https://placehold.co/300x450/171922/e9bd68?text=CINEMA'">
- <div class="card-info"><h3>${title}</h3><p>${year||"غير معروف"}</p><div class="star">★ ${item.vote_average?item.vote_average.toFixed(1):"غير متاح"}</div></div>
- </article>`;
+function card(item){
+ const saved=favorites.includes(item.id);
+ return `<article class="card">
+ <div class="poster" onclick="openDetails(${item.id})">${item.name}</div>
+ <div class="info">
+ <h3 onclick="openDetails(${item.id})">${item.name}</h3>
+ <div class="meta"><span>${item.type}</span><span>${item.year}</span></div>
+ <button class="fav ${saved?'saved':''}" onclick="toggleFav(${item.id})">${saved?'♥ في المفضلة':'♡ أضف للمفضلة'}</button>
+ </div></article>`;
 }
-function draw(){
- const q=query.toLowerCase();
- const filteredMovies=movies.filter(x=>(genre==="all"||(x.genre_ids||[]).includes(Number(genre)))&&(x.title||"").toLowerCase().includes(q));
- const filteredSeries=series.filter(x=>(genre==="all"||(x.genre_ids||[]).includes(Number(genre)))&&(x.name||"").toLowerCase().includes(q));
- document.getElementById("movieGrid").innerHTML=filteredMovies.length?filteredMovies.map(x=>card(x,"movie")).join(""):'<div class="status">لا توجد نتائج.</div>';
- document.getElementById("seriesGrid").innerHTML=filteredSeries.length?filteredSeries.map(x=>card(x,"tv")).join(""):'<div class="status">لا توجد نتائج.</div>';
- const favItems=favorites;
- document.getElementById("favGrid").innerHTML=favItems.length?favItems.map(x=>card(x,x.type)).join(""):'<div class="status">لم تضف أعمالاً للمفضلة بعد.</div>';
+function render(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ const filtered=items.filter(x=>{
+  const matchesFilter=filter==="الكل"||x.type===filter||x.genre==="كلاسيكي";
+  const matchesSearch=x.name.toLowerCase().includes(q)||x.genre.toLowerCase().includes(q);
+  return matchesFilter&&matchesSearch;
+ });
+ document.getElementById("catalog").innerHTML=filtered.map(card).join("");
+ document.getElementById("empty").hidden=filtered.length>0;
+ document.getElementById("favoriteList").innerHTML=items.filter(x=>favorites.includes(x.id)).map(card).join("")||'<p class="empty">لسه مفيش عناصر في المفضلة.</p>';
 }
-function searchItems(){query=document.getElementById("search").value.trim();draw()}
-function choose(g,btn){genre=g;document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("active"));btn.classList.add("active");draw()}
-function toggleFav(id,type){
- const source=type==="movie"?movies:series;
- const item=source.find(x=>x.id===id);
- if(!item)return;
- const index=favorites.findIndex(x=>x.id===id&&x.type===type);
- if(index>=0)favorites.splice(index,1);
- else favorites.push({...item,type});
+function toggleFav(id){
+ favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
  localStorage.setItem("cinemaFavs",JSON.stringify(favorites));
- draw();
+ render();
 }
-async function details(id,type){
- const box=document.getElementById("modalContent");
+function openDetails(id){
+ const x=items.find(item=>item.id===id);
+ document.getElementById("details").innerHTML=`<h2>${x.name}</h2><p>النوع: ${x.type}</p><p>السنة: ${x.year}</p><p>التصنيف: ${x.genre}</p><p>${x.desc}</p><p style="color:#aaa">تفاصيل إضافية وروابط المشاهدة القانونية ستُضاف بعد تجهيز مصادر المحتوى.</p>`;
  document.getElementById("modal").style.display="flex";
- box.innerHTML="<h2>جاري تحميل التفاصيل...</h2>";
- try{
-  const data=await api("/"+type+"/"+id+"?append_to_response=videos");
-  const title=data.title||data.name;
-  const trailer=(data.videos?.results||[]).find(v=>v.site==="YouTube"&&v.type==="Trailer");
-  box.innerHTML=`<img src="${data.poster_path?IMG+data.poster_path:""}" alt="">
-  <h2>${title}</h2>
-  <p>تاريخ الإصدار: ${data.release_date||data.first_air_date||"غير معروف"}<br>التقييم: ★ ${data.vote_average?.toFixed(1)||"غير متاح"}/10</p>
-  <p>${data.overview||"لا تتوفر قصة مترجمة لهذا العمل."}</p>
-  ${trailer?`<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${trailer.key}">▶ مشاهدة التريلر الرسمي</a>`:"<p>لا يتوفر تريلر في البيانات الحالية.</p>"}
-  <div style="clear:both"></div>`;
- }catch(e){box.innerHTML="<h2>تعذر تحميل التفاصيل</h2><p>تأكد من مفتاح قاعدة البيانات واتصال الإنترنت.</p>"}
 }
 function closeModal(){document.getElementById("modal").style.display="none"}
-async function load(){
- if(API_KEY==="ضع_مفتاح_TMDB_هنا"){
-  document.getElementById("movieGrid").innerHTML='<div class="status">لتشغيل قاعدة بيانات الأفلام، أضف مفتاح TMDB المجاني داخل الكود.</div>';
-  document.getElementById("seriesGrid").innerHTML='<div class="status">بعد إضافة المفتاح ستظهر المسلسلات هنا.</div>';
-  draw();return;
- }
- try{
-  const [m,s]=await Promise.all([api("/movie/popular"),api("/tv/popular")]);
-  movies=m.results||[];series=s.results||[];draw();
- }catch(e){
-  document.getElementById("movieGrid").innerHTML='<div class="status">تعذر الاتصال بقاعدة البيانات. راجع مفتاح TMDB.</div>';
- }
-}
-load();
+render();
 </script>
 </body>
 </html>
