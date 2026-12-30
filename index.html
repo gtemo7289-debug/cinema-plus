@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -8,88 +7,112 @@
 <meta name="description" content="CINEMA PLUS - اكتشف الأفلام والمسلسلات المصرية.">
 <title>CINEMA PLUS | السينما المصرية</title>
 
+<!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2347552176341954" crossorigin="anonymous"></script>
 
 <style>
+
+:root{--bg:#07080c;--panel:#10131b;--panel2:#151a25;--gold:#e8b84c;--gold2:#ffdc82;--muted:#9ba3b2;--line:rgba(232,184,76,.18);--glow:0 0 34px rgba(232,184,76,.13)}
 *{box-sizing:border-box}
-body{margin:0;background:#090b10;color:#fff;font-family:Tahoma,Arial,sans-serif}
-header{padding:17px 5%;background:#11151d;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;border-bottom:1px solid #252a35}
-.logo{font-size:25px;font-weight:bold;color:#e8b84c}
-.logo span{color:white}
-nav{display:flex;gap:13px;align-items:center;flex-wrap:wrap}
-nav a{color:#ddd;text-decoration:none;font-size:13px}
-nav a:hover{color:#e8b84c}
-button{cursor:pointer;font-family:inherit}
-.admin-button,.primary{background:#d5a43d;color:#111;border:0;border-radius:8px;padding:11px 15px;font-weight:bold}
-.hero{padding:50px 7%;background:linear-gradient(100deg,#090b10,#202b3d);min-height:220px}
-.hero h1{font-size:clamp(26px,5vw,38px)}
-.hero p{color:#bbb;line-height:1.9}
-.hero strong,.section-title span{color:#e8b84c}
-.search{padding:20px 6%}
-input,textarea,select{width:100%;padding:13px;border-radius:9px;border:1px solid #333;background:#171b24;color:white;font-size:14px;outline:none;font-family:inherit}
-textarea{min-height:95px;resize:vertical}
-.filters{padding:0 6% 20px;display:flex;gap:10px;flex-wrap:wrap}
-.filters button{background:#1a202b;color:white;border:1px solid #303746;padding:10px 17px;border-radius:20px}
-.filters button.active,.filters button:hover{background:#d5a43d;color:#111}
-section.catalog{padding:15px 6% 30px}
-.section-title{font-size:22px;margin-bottom:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:17px}
-.card{background:#151a23;border-radius:12px;overflow:hidden;border:1px solid #252b36}
-.card:hover{border-color:#d5a43d}
-.poster{height:215px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;background:linear-gradient(145deg,#303b50,#11151d);font-size:20px;font-weight:bold;color:#f4d58b;cursor:pointer;overflow:hidden}
-.poster img{width:100%;height:100%;object-fit:cover}
-.info{padding:12px}
-.info h3{font-size:15px;margin:0 0 9px;cursor:pointer}
-.meta{font-size:12px;color:#aaa;display:flex;justify-content:space-between}
-.fav{margin-top:12px;width:100%;padding:9px;border:0;border-radius:7px;background:#252d39;color:#fff}
-.fav.saved{background:#72551c;color:#ffe19a}
-.empty{color:#aaa;padding:20px}
-.status{text-align:center;color:#aaa;padding:20px;line-height:1.8}
-footer{text-align:center;padding:30px;color:#aaa;background:#11151d;margin-top:30px;line-height:2}
-.footer-links{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:15px}
-.footer-links a{color:#e8b84c;text-decoration:none}
-.ad-space{margin:20px auto;padding:14px;text-align:center;border:1px dashed #414957;border-radius:9px;color:#777;font-size:12px;max-width:900px;min-height:55px}
-.modal{display:none;position:fixed;inset:0;background:#000e;align-items:center;justify-content:center;padding:15px;z-index:5;overflow-y:auto}
-.modal-box{background:#171d28;border:1px solid #444;padding:20px;border-radius:15px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto}
-.close{float:left;background:#343b48;color:white;border:0;padding:8px 12px;border-radius:7px}
-.details-poster{width:100%;height:230px;object-fit:cover;border-radius:10px;margin:12px 0}
-.details-title{color:#e8b84c;font-size:24px}
-.details-text{color:#ddd;line-height:1.9;font-size:14px}
-.details-meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.tag{background:#252d39;padding:7px 10px;border-radius:20px;color:#e8c66d;font-size:12px}
-.action{display:block;text-align:center;text-decoration:none;padding:13px;border-radius:9px;margin-top:12px;font-weight:bold}
-.watch{background:#d5a43d;color:#111}
-.trailer{background:#303b50;color:#fff}
-.admin-panel{display:none;padding:25px 5%;background:#111722;border-bottom:1px solid #343b48}
-.admin-box{max-width:850px;margin:auto;background:#171d28;border:1px solid #343b48;padding:20px;border-radius:14px}
-.admin-box h2{color:#e8b84c}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#25202a 0,#0b0d13 42%,#07080c 78%);color:#f5f3ee;font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.16;background-image:radial-gradient(#fff 0.55px,transparent .55px);background-size:5px 5px;mask-image:linear-gradient(to bottom,black,transparent 70%)}
+header{position:sticky;top:0;z-index:20;padding:15px clamp(18px,5vw,76px);background:rgba(8,10,15,.88);backdrop-filter:blur(18px);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;border-bottom:1px solid var(--line);box-shadow:0 10px 35px #0005}
+.logo{font-size:clamp(21px,3vw,29px);font-weight:1000;letter-spacing:1.4px;color:var(--gold);text-shadow:0 0 22px #e8b84c55}
+.logo span{color:#fff}
+nav{display:flex;gap:clamp(10px,1.8vw,23px);align-items:center;flex-wrap:wrap}
+nav a{color:#c6c8cf;text-decoration:none;font-size:13px;font-weight:700;transition:.25s;position:relative;padding:8px 0}
+nav a:after{content:"";position:absolute;right:0;bottom:0;width:0;height:2px;background:var(--gold);transition:.25s}
+nav a:hover{color:var(--gold2)}nav a:hover:after{width:100%}
+button{cursor:pointer;font-family:inherit;transition:transform .22s,box-shadow .22s,background .22s}
+button:hover{transform:translateY(-2px)}
+.admin-button,.primary{background:linear-gradient(135deg,#f8d77f,#bd8528);color:#17120a;border:1px solid #ffe6a0;border-radius:11px;padding:11px 17px;font-weight:900;box-shadow:0 7px 22px #d9a33b25}
+.hero{position:relative;isolation:isolate;overflow:hidden;margin:25px clamp(14px,4vw,58px) 0;padding:clamp(38px,7vw,88px) clamp(25px,7vw,100px);min-height:340px;border:1px solid #d6a63e42;border-radius:28px;background:radial-gradient(ellipse at 80% 45%,#6c48262b,transparent 34%),radial-gradient(ellipse at 10% 90%,#4b2b482d,transparent 35%),linear-gradient(112deg,#090b11 0%,#171722 52%,#211a18 100%);box-shadow:0 28px 80px #0008,var(--glow)}
+.hero:before{content:"";position:absolute;z-index:-1;width:360px;height:360px;left:-95px;top:-150px;border:1px solid #e8b84c35;border-radius:50%;box-shadow:0 0 0 28px #e8b84c08,0 0 0 58px #e8b84c06,0 0 100px #e8b84c16}
+.hero:after{content:"CINEMA  •  PLUS";position:absolute;left:4%;bottom:12px;color:#fff;font-size:clamp(22px,5vw,55px);font-weight:1000;letter-spacing:5px;opacity:.035;white-space:nowrap;pointer-events:none}
+.hero h1{max-width:760px;margin:0 0 15px;font-size:clamp(34px,6.5vw,66px);line-height:1.22;font-weight:1000;letter-spacing:-1.5px;text-shadow:0 8px 35px #0009}
+.hero h1 strong,.section-title span{color:var(--gold);text-shadow:0 0 24px #e8b84c35}
+.hero p{max-width:650px;color:#b9bdc8;line-height:2;font-size:clamp(14px,2vw,17px);margin:8px 0}
+.search{padding:28px clamp(18px,6vw,90px) 18px}
+#search{max-width:900px;display:block;margin:auto;height:57px;padding:0 22px;border-radius:16px;border:1px solid #ffffff16;background:linear-gradient(120deg,#151923,#10131a);box-shadow:0 12px 35px #0005;color:white;font-size:15px}
+input,textarea,select{width:100%;padding:13px 15px;border-radius:11px;border:1px solid #343a49;background:#0d1119;color:white;font-size:14px;outline:none;font-family:inherit;transition:border .2s,box-shadow .2s}
+input:focus,textarea:focus,select:focus{border-color:#d7a83f;box-shadow:0 0 0 3px #d7a83f1c}
+input::placeholder,textarea::placeholder{color:#737b8a}
+textarea{min-height:105px;resize:vertical}
+.filters{padding:0 clamp(18px,6vw,90px) 22px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.filters button{background:#121722;color:#c9ced8;border:1px solid #333b4b;padding:10px 20px;border-radius:999px;font-weight:700}
+.filters button.active,.filters button:hover{background:linear-gradient(135deg,#f6d47b,#b98228);color:#17120a;border-color:#f6d47b;box-shadow:0 6px 20px #d5a43d2b}
+section.catalog{padding:28px clamp(18px,6vw,90px) 35px}
+.section-title{font-size:clamp(20px,3vw,27px);margin:0 0 23px;padding-right:15px;border-right:3px solid var(--gold);letter-spacing:.1px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:19px}
+.card{position:relative;background:linear-gradient(155deg,#171c27,#0d1017);border-radius:17px;overflow:hidden;border:1px solid #ffffff12;box-shadow:0 12px 28px #0004;transition:transform .28s,border-color .28s,box-shadow .28s}
+.card:hover{transform:translateY(-7px);border-color:#d5a43d99;box-shadow:0 20px 40px #0008,0 0 25px #d5a43d12}
+.poster{height:clamp(205px,25vw,270px);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;background:radial-gradient(circle at 50% 20%,#394354,#111722 70%);font-size:20px;font-weight:bold;color:#f4d58b;cursor:pointer;overflow:hidden;position:relative}
+.poster:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#080a10aa);pointer-events:none}
+.poster img{width:100%;height:100%;object-fit:cover;transition:transform .55s}
+.card:hover .poster img{transform:scale(1.055)}
+.info{padding:14px}
+.info h3{font-size:15px;margin:0 0 11px;cursor:pointer;color:#f7f4ec;line-height:1.6}
+.meta{font-size:12px;color:#9da5b3;display:flex;justify-content:space-between;gap:8px}
+.fav{margin-top:13px;width:100%;padding:10px;border:1px solid #ffffff12;border-radius:9px;background:#202735;color:#eee;font-weight:700}
+.fav.saved{background:#4b3717;color:#ffe19a;border-color:#a97a2c}
+.empty{color:#9ba3b2;padding:25px;text-align:center;background:#11151d;border:1px dashed #343b48;border-radius:14px}
+.status{text-align:center;color:#a0a7b4;padding:25px;line-height:1.8}
+footer{text-align:center;padding:35px 20px;color:#9299a6;background:linear-gradient(180deg,#0d1017,#080a0f);margin-top:35px;border-top:1px solid var(--line);line-height:2}
+.footer-links{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin:15px}
+.footer-links a{color:var(--gold);text-decoration:none;font-weight:700}
+.ad-space{margin:22px auto;padding:14px;text-align:center;border:1px dashed #5b5037;border-radius:13px;color:#777;font-size:12px;max-width:900px;min-height:55px;background:#0d101666}
+.modal{display:none;position:fixed;inset:0;background:#020308e8;backdrop-filter:blur(9px);align-items:center;justify-content:center;padding:15px;z-index:50;overflow-y:auto}
+.modal-box{background:linear-gradient(145deg,#1a202c,#0e121a);border:1px solid #b88b3d66;padding:23px;border-radius:20px;max-width:560px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 30px 100px #000b}
+.close{float:left;background:#303846;color:white;border:1px solid #ffffff16;padding:8px 13px;border-radius:9px}
+.details-poster{width:100%;height:250px;object-fit:cover;border-radius:13px;margin:14px 0;border:1px solid #ffffff18}
+.details-title{color:var(--gold);font-size:26px}
+.details-text{color:#d0d3da;line-height:2;font-size:14px}
+.details-meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tag{background:#242c39;padding:8px 12px;border-radius:20px;color:#f0cb70;font-size:12px;border:1px solid #ffffff0c}
+.action{display:block;text-align:center;text-decoration:none;padding:14px;border-radius:11px;margin-top:12px;font-weight:bold}
+.watch{background:linear-gradient(135deg,#f8d77f,#bd8528);color:#17120a}
+.trailer{background:#273449;color:#fff;border:1px solid #46556c}
+.admin-panel{display:none;padding:28px clamp(15px,5vw,70px);background:linear-gradient(135deg,#0d1119,#171b25);border-bottom:1px solid var(--line)}
+.admin-box{max-width:900px;margin:auto;background:#111722;border:1px solid #3b3540;padding:clamp(17px,3vw,28px);border-radius:20px;box-shadow:0 20px 55px #0007}
+.admin-box h2{color:var(--gold)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
 .field{margin-bottom:13px}
-.field label{display:block;margin-bottom:7px;color:#ccc;font-size:13px}
+.field label{display:block;margin-bottom:8px;color:#cbd0d8;font-size:13px;font-weight:700}
 .full{grid-column:1/-1}
-.secondary{background:#303b50;color:#fff;border:0;border-radius:8px;padding:11px 15px}
-.danger{background:#7d2929;color:white;border:0;border-radius:8px;padding:9px 12px}
-.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.admin-list{margin-top:25px}
-.admin-row{background:#202735;padding:12px;border-radius:8px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.small{font-size:12px;color:#aaa}
+.secondary{background:#273244;color:#fff;border:1px solid #ffffff12;border-radius:9px;padding:11px 15px}
+.danger{background:#792d36;color:white;border:0;border-radius:9px;padding:10px 13px}
+.admin-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.admin-list{margin-top:28px}
+.admin-row{background:#1b2330;border:1px solid #ffffff0b;padding:13px;border-radius:11px;margin:9px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.small{font-size:12px;color:#9ba3b2;line-height:1.8}
 #loginArea,#editorArea{display:none}
-.message{padding:12px;border-radius:8px;background:#222d3b;color:#eee;margin:12px 0;line-height:1.7}
-.legal-page{display:none;max-width:900px;margin:30px auto;padding:25px;background:#151a23;border:1px solid #303746;border-radius:12px;line-height:2;color:#ddd}
-.legal-page h2,.legal-page h3{color:#e8b84c}
-.legal-page a{color:#e8b84c}
-.legal-page button{background:#d5a43d;color:#111;border:0;padding:10px 18px;border-radius:8px;margin-top:15px}
-@media(max-width:550px){
- header{padding:15px 5%}
- nav{gap:10px}
+.message{padding:13px;border-radius:10px;background:#202b3a;color:#eee;border:1px solid #ffffff0b;margin:13px 0;line-height:1.8}
+.legal-page{display:none;max-width:920px;margin:35px auto;padding:clamp(20px,4vw,38px);background:linear-gradient(145deg,#171d28,#0d1118);border:1px solid #ffffff16;border-radius:20px;line-height:2;color:#d7d9df;box-shadow:0 22px 65px #0006}
+.legal-page h2,.legal-page h3{color:var(--gold)}
+.legal-page a{color:var(--gold)}
+.legal-page button{background:linear-gradient(135deg,#f8d77f,#bd8528);color:#111;border:0;padding:11px 19px;border-radius:9px;margin-top:15px;font-weight:bold}
+@media(min-width:1100px){.grid{grid-template-columns:repeat(auto-fill,minmax(175px,1fr))}}
+@media(max-width:650px){
+ header{padding:13px 4%;justify-content:center}
+ .logo{width:100%;text-align:center}
+ nav{justify-content:center;gap:12px}
  nav a{font-size:12px}
- .hero{padding:40px 6%}
+ .hero{margin:14px 12px 0;padding:37px 23px;min-height:280px;border-radius:20px}
+ .hero:before{width:230px;height:230px;left:-100px;top:-100px}
+ .search{padding:22px 16px 15px}
+ .filters{padding:0 14px 18px}
+ section.catalog{padding:22px 15px 28px}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
- .poster{height:190px}
+ .poster{height:clamp(175px,53vw,230px)}
+ .info{padding:11px}
+ .info h3{font-size:13px}
  .form-grid{grid-template-columns:1fr}
  .full{grid-column:auto}
- .legal-page{margin:15px;padding:18px}
+ .legal-page{margin:15px;padding:19px}
 }
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
 </style>
 </head>
 
@@ -165,14 +188,6 @@ footer{text-align:center;padding:30px;color:#aaa;background:#11151d;margin-top:3
     <div class="field full">
      <label>وصف العمل</label>
      <textarea id="itemDescription" placeholder="اكتب وصف العمل..."></textarea>
-    </div>
-    <div class="field full">
-     <label>رابط المشاهدة الرسمي</label>
-     <input id="itemWatchUrl" type="url" placeholder="https://...">
-    </div>
-    <div class="field full">
-     <label>رابط التريلر</label>
-     <input id="itemTrailerUrl" type="url" placeholder="https://...">
     </div>
    </div>
 
@@ -382,9 +397,7 @@ async function loadItems(){
    genre:row.category||"",
    rating:row.rating,
    poster_path:row.poster_url||"",
-   poster_url:await getPosterUrl(row.poster_url||""),
-   watch_url:row.watch_url||"",
-   trailer_url:row.trailer_url||""
+   poster_url:await getPosterUrl(row.poster_url||"")
   })));
 
   if(items.length===0){
@@ -412,9 +425,7 @@ async function loadFallback(){
    ...x,
    poster_path:x.poster_url||"",
    poster_url:validUrl(x.poster_url||""),
-   type:uiType(x.type),
-   watch_url:x.watch_url||"",
-   trailer_url:x.trailer_url||""
+   type:uiType(x.type)
   }));
  }catch(e){items=[];}
 }
@@ -470,8 +481,6 @@ function openDetails(id){
  const x=items.find(item=>String(item.id)===String(id));
  if(!x)return;
  const image=validUrl(x.poster_url);
- const watch=validUrl(x.watch_url);
- const trailer=validUrl(x.trailer_url);
 
  document.getElementById("details").innerHTML=`
  <h2 class="details-title">${safeText(x.title)}</h2>
@@ -484,8 +493,7 @@ function openDetails(id){
  </div>
  <h3>قصة العمل</h3>
  <p class="details-text">${safeText(x.description||"لا توجد تفاصيل إضافية حاليًا.")}</p>
- ${watch?`<a class="action watch" href="${safeText(watch)}" target="_blank" rel="noopener noreferrer">▶ مشاهدة من المصدر الرسمي</a>`:'<p class="details-text">رابط المشاهدة الرسمي غير متوفر حاليًا.</p>'}
- ${trailer?`<a class="action trailer" href="${safeText(trailer)}" target="_blank" rel="noopener noreferrer">🎬 مشاهدة التريلر</a>`:""}
+ <p class="details-text">رابط المشاهدة الرسمي غير متوفر حاليًا.</p>
  `;
  document.getElementById("modal").style.display="flex";
 }
@@ -539,7 +547,7 @@ async function logout(){
 }
 
 function resetForm(){
- ["editId","itemTitle","itemYear","itemGenre","itemRating","itemPosterUrl","itemDescription","itemWatchUrl","itemTrailerUrl"].forEach(id=>{
+ ["editId","itemTitle","itemYear","itemGenre","itemRating","itemPosterUrl","itemDescription"].forEach(id=>{
   document.getElementById(id).value="";
  });
  document.getElementById("itemType").value="فيلم";
@@ -559,8 +567,6 @@ async function saveItem(){
  const genre=document.getElementById("itemGenre").value.trim();
  const ratingValue=document.getElementById("itemRating").value;
  const posterUrl=validUrl(document.getElementById("itemPosterUrl").value.trim());
- const watchUrl=validUrl(document.getElementById("itemWatchUrl").value.trim());
- const trailerUrl=validUrl(document.getElementById("itemTrailerUrl").value.trim());
  const type=document.getElementById("itemType").value;
  const editId=document.getElementById("editId").value;
  const file=document.getElementById("itemPosterFile").files[0];
@@ -579,18 +585,6 @@ async function saveItem(){
  }
  if(file&&!["image/jpeg","image/png","image/webp"].includes(file.type)){
   showMessage("adminMessage","صيغة الصورة يجب أن تكون JPG أو PNG أو WEBP.");
-  return;
- }
- if(document.getElementById("itemWatchUrl").value.trim()&&!watchUrl){
-  showMessage("adminMessage","رابط المشاهدة يجب أن يبدأ بـ https://");
-  return;
- }
- if(document.getElementById("itemTrailerUrl").value.trim()&&!trailerUrl){
-  showMessage("adminMessage","رابط التريلر يجب أن يبدأ بـ https://");
-  return;
- }
- if(document.getElementById("itemPosterUrl").value.trim()&&!posterUrl){
-  showMessage("adminMessage","رابط البوستر يجب أن يبدأ بـ https://");
   return;
  }
 
@@ -616,9 +610,7 @@ async function saveItem(){
    type,
    category:genre||null,
    poster_url:storedPoster||null,
-   rating:ratingValue===""?null:Number(ratingValue),
-   watch_url:watchUrl||null,
-   trailer_url:trailerUrl||null
+   rating:ratingValue===""?null:Number(ratingValue)
   };
 
   const result=editId
@@ -674,8 +666,6 @@ function editItem(id){
  document.getElementById("itemPosterUrl").value=x.poster_path&&x.poster_path.startsWith("http")?x.poster_path:"";
  document.getElementById("itemPosterFile").value="";
  document.getElementById("itemDescription").value=x.description||"";
- document.getElementById("itemWatchUrl").value=x.watch_url||"";
- document.getElementById("itemTrailerUrl").value=x.trailer_url||"";
  document.getElementById("formTitle").textContent="تعديل: "+x.title;
  document.getElementById("adminPanel").scrollIntoView({behavior:"smooth"});
  showMessage("adminMessage","أنت تعدّل الآن: "+x.title);
