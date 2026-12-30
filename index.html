@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -7,7 +8,6 @@
 <meta name="description" content="CINEMA PLUS - اكتشف الأفلام والمسلسلات المصرية.">
 <title>CINEMA PLUS | السينما المصرية</title>
 
-<!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2347552176341954" crossorigin="anonymous"></script>
 
 <style>
@@ -165,6 +165,14 @@ footer{text-align:center;padding:30px;color:#aaa;background:#11151d;margin-top:3
     <div class="field full">
      <label>وصف العمل</label>
      <textarea id="itemDescription" placeholder="اكتب وصف العمل..."></textarea>
+    </div>
+    <div class="field full">
+     <label>رابط المشاهدة الرسمي</label>
+     <input id="itemWatchUrl" type="url" placeholder="https://...">
+    </div>
+    <div class="field full">
+     <label>رابط التريلر</label>
+     <input id="itemTrailerUrl" type="url" placeholder="https://...">
     </div>
    </div>
 
@@ -374,7 +382,9 @@ async function loadItems(){
    genre:row.category||"",
    rating:row.rating,
    poster_path:row.poster_url||"",
-   poster_url:await getPosterUrl(row.poster_url||"")
+   poster_url:await getPosterUrl(row.poster_url||""),
+   watch_url:row.watch_url||"",
+   trailer_url:row.trailer_url||""
   })));
 
   if(items.length===0){
@@ -402,7 +412,9 @@ async function loadFallback(){
    ...x,
    poster_path:x.poster_url||"",
    poster_url:validUrl(x.poster_url||""),
-   type:uiType(x.type)
+   type:uiType(x.type),
+   watch_url:x.watch_url||"",
+   trailer_url:x.trailer_url||""
   }));
  }catch(e){items=[];}
 }
@@ -458,6 +470,8 @@ function openDetails(id){
  const x=items.find(item=>String(item.id)===String(id));
  if(!x)return;
  const image=validUrl(x.poster_url);
+ const watch=validUrl(x.watch_url);
+ const trailer=validUrl(x.trailer_url);
 
  document.getElementById("details").innerHTML=`
  <h2 class="details-title">${safeText(x.title)}</h2>
@@ -470,7 +484,8 @@ function openDetails(id){
  </div>
  <h3>قصة العمل</h3>
  <p class="details-text">${safeText(x.description||"لا توجد تفاصيل إضافية حاليًا.")}</p>
- <p class="details-text">رابط المشاهدة الرسمي غير متوفر حاليًا.</p>
+ ${watch?`<a class="action watch" href="${safeText(watch)}" target="_blank" rel="noopener noreferrer">▶ مشاهدة من المصدر الرسمي</a>`:'<p class="details-text">رابط المشاهدة الرسمي غير متوفر حاليًا.</p>'}
+ ${trailer?`<a class="action trailer" href="${safeText(trailer)}" target="_blank" rel="noopener noreferrer">🎬 مشاهدة التريلر</a>`:""}
  `;
  document.getElementById("modal").style.display="flex";
 }
@@ -524,7 +539,7 @@ async function logout(){
 }
 
 function resetForm(){
- ["editId","itemTitle","itemYear","itemGenre","itemRating","itemPosterUrl","itemDescription"].forEach(id=>{
+ ["editId","itemTitle","itemYear","itemGenre","itemRating","itemPosterUrl","itemDescription","itemWatchUrl","itemTrailerUrl"].forEach(id=>{
   document.getElementById(id).value="";
  });
  document.getElementById("itemType").value="فيلم";
@@ -544,6 +559,8 @@ async function saveItem(){
  const genre=document.getElementById("itemGenre").value.trim();
  const ratingValue=document.getElementById("itemRating").value;
  const posterUrl=validUrl(document.getElementById("itemPosterUrl").value.trim());
+ const watchUrl=validUrl(document.getElementById("itemWatchUrl").value.trim());
+ const trailerUrl=validUrl(document.getElementById("itemTrailerUrl").value.trim());
  const type=document.getElementById("itemType").value;
  const editId=document.getElementById("editId").value;
  const file=document.getElementById("itemPosterFile").files[0];
@@ -562,6 +579,18 @@ async function saveItem(){
  }
  if(file&&!["image/jpeg","image/png","image/webp"].includes(file.type)){
   showMessage("adminMessage","صيغة الصورة يجب أن تكون JPG أو PNG أو WEBP.");
+  return;
+ }
+ if(document.getElementById("itemWatchUrl").value.trim()&&!watchUrl){
+  showMessage("adminMessage","رابط المشاهدة يجب أن يبدأ بـ https://");
+  return;
+ }
+ if(document.getElementById("itemTrailerUrl").value.trim()&&!trailerUrl){
+  showMessage("adminMessage","رابط التريلر يجب أن يبدأ بـ https://");
+  return;
+ }
+ if(document.getElementById("itemPosterUrl").value.trim()&&!posterUrl){
+  showMessage("adminMessage","رابط البوستر يجب أن يبدأ بـ https://");
   return;
  }
 
@@ -587,7 +616,9 @@ async function saveItem(){
    type,
    category:genre||null,
    poster_url:storedPoster||null,
-   rating:ratingValue===""?null:Number(ratingValue)
+   rating:ratingValue===""?null:Number(ratingValue),
+   watch_url:watchUrl||null,
+   trailer_url:trailerUrl||null
   };
 
   const result=editId
@@ -643,6 +674,8 @@ function editItem(id){
  document.getElementById("itemPosterUrl").value=x.poster_path&&x.poster_path.startsWith("http")?x.poster_path:"";
  document.getElementById("itemPosterFile").value="";
  document.getElementById("itemDescription").value=x.description||"";
+ document.getElementById("itemWatchUrl").value=x.watch_url||"";
+ document.getElementById("itemTrailerUrl").value=x.trailer_url||"";
  document.getElementById("formTitle").textContent="تعديل: "+x.title;
  document.getElementById("adminPanel").scrollIntoView({behavior:"smooth"});
  showMessage("adminMessage","أنت تعدّل الآن: "+x.title);
