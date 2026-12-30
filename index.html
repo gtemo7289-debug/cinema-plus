@@ -4,45 +4,48 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="CINEMA PLUS - اكتشف الأفلام والمسلسلات المصرية ومعلوماتها وروابط مشاهدتها الرسمية.">
+<meta name="description" content="CINEMA PLUS - اكتشف الأفلام والمسلسلات المصرية.">
 <title>CINEMA PLUS | السينما المصرية</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#090b10;color:#fff;font-family:Tahoma,Arial,sans-serif}
 header{padding:18px 6%;background:#11151d;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;border-bottom:1px solid #252a35}
 .logo{font-size:25px;font-weight:bold;color:#e8b84c}
 .logo span{color:#fff}
-nav{display:flex;gap:16px;flex-wrap:wrap}
+nav{display:flex;gap:15px;flex-wrap:wrap;align-items:center}
 nav a{color:#ddd;text-decoration:none;font-size:14px}
 nav a:hover{color:#e8b84c}
-.hero{padding:60px 7%;background:linear-gradient(100deg,#090b10,#202b3d);min-height:240px}
+button{cursor:pointer;font-family:inherit}
+.hero{padding:55px 7%;background:linear-gradient(100deg,#090b10,#202b3d);min-height:230px}
 .hero h1{font-size:clamp(26px,5vw,38px);margin:0 0 12px}
 .hero p{color:#bbb;line-height:1.9}
 .hero strong,.section-title span{color:#e8b84c}
 .search{padding:20px 6%}
-input{width:100%;padding:15px;border-radius:10px;border:1px solid #333;background:#171b24;color:white;font-size:15px;outline:none}
+input,textarea,select{width:100%;padding:13px;border-radius:9px;border:1px solid #333;background:#171b24;color:white;font-size:14px;outline:none;font-family:inherit}
+textarea{min-height:95px;resize:vertical}
 .filters{padding:0 6% 20px;display:flex;gap:10px;flex-wrap:wrap}
-.filters button{background:#1a202b;color:white;border:1px solid #303746;padding:10px 17px;border-radius:20px;cursor:pointer}
+.filters button{background:#1a202b;color:white;border:1px solid #303746;padding:10px 17px;border-radius:20px}
 .filters button.active,.filters button:hover{background:#d5a43d;color:#111}
 section{padding:15px 6% 30px}
 .section-title{font-size:22px;margin-bottom:20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:17px}
-.card{background:#151a23;border-radius:12px;overflow:hidden;transition:.2s;border:1px solid #252b36}
+.card{background:#151a23;border-radius:12px;overflow:hidden;border:1px solid #252b36;transition:.2s}
 .card:hover{transform:translateY(-4px);border-color:#d5a43d}
 .poster{height:215px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;background:linear-gradient(145deg,#303b50,#11151d);font-size:20px;font-weight:bold;color:#f4d58b;cursor:pointer;overflow:hidden}
 .poster img{width:100%;height:100%;object-fit:cover}
 .info{padding:12px}
 .info h3{font-size:15px;margin:0 0 9px;cursor:pointer}
 .meta{font-size:12px;color:#aaa;display:flex;justify-content:space-between;gap:5px}
-.fav{margin-top:12px;width:100%;padding:9px;border:0;border-radius:7px;background:#252d39;color:#fff;cursor:pointer}
+.fav{margin-top:12px;width:100%;padding:9px;border:0;border-radius:7px;background:#252d39;color:#fff}
 .fav.saved{background:#72551c;color:#ffe19a}
 .empty{color:#aaa;padding:20px}
-.status{text-align:center;color:#aaa;padding:20px}
+.status{text-align:center;color:#aaa;padding:20px;line-height:1.8}
 footer{text-align:center;padding:30px;color:#777;background:#11151d;margin-top:30px;line-height:2}
 .modal{display:none;position:fixed;inset:0;background:#000e;align-items:center;justify-content:center;padding:15px;z-index:5;overflow-y:auto}
 .modal-box{background:#171d28;border:1px solid #444;padding:20px;border-radius:15px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto}
-.close{float:left;background:#343b48;color:white;border:0;padding:8px 12px;border-radius:7px;cursor:pointer}
-.details-poster{width:100%;height:230px;object-fit:cover;border-radius:10px;margin:12px 0;background:#252d39}
+.close{float:left;background:#343b48;color:white;border:0;padding:8px 12px;border-radius:7px}
+.details-poster{width:100%;height:230px;object-fit:cover;border-radius:10px;margin:12px 0}
 .details-title{color:#e8b84c;font-size:24px}
 .details-text{color:#ddd;line-height:1.9;font-size:14px}
 .details-meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
@@ -51,16 +54,36 @@ footer{text-align:center;padding:30px;color:#777;background:#11151d;margin-top:3
 .watch{background:#d5a43d;color:#111}
 .trailer{background:#303b50;color:#fff}
 .ad-space{margin:20px auto;padding:14px;text-align:center;border:1px dashed #414957;border-radius:9px;color:#777;font-size:12px;max-width:900px;min-height:55px}
-@media(max-width:500px){
- header{padding:16px 5%}
- nav{gap:12px}
+.admin-button{background:#d5a43d;color:#111;border:0;border-radius:8px;padding:10px 13px;font-weight:bold}
+.admin-panel{display:none;padding:25px 6%;background:#111722;border-bottom:1px solid #343b48}
+.admin-box{max-width:850px;margin:auto;background:#171d28;border:1px solid #343b48;padding:20px;border-radius:14px}
+.admin-box h2{color:#e8b84c;margin-top:0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{margin-bottom:13px}
+.field label{display:block;margin-bottom:7px;color:#ccc;font-size:13px}
+.full{grid-column:1/-1}
+.primary{background:#d5a43d;color:#111;border:0;border-radius:8px;padding:12px 18px;font-weight:bold}
+.secondary{background:#303b50;color:#fff;border:0;border-radius:8px;padding:11px 15px}
+.danger{background:#7d2929;color:white;border:0;border-radius:8px;padding:9px 12px}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.admin-list{margin-top:25px}
+.admin-row{background:#202735;padding:12px;border-radius:8px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.small{font-size:12px;color:#aaa}
+#loginArea,#editorArea{display:none}
+.message{padding:12px;border-radius:8px;background:#222d3b;color:#eee;margin:12px 0;line-height:1.7}
+@media(max-width:550px){
+ header{padding:15px 5%}
+ nav{gap:10px}
  nav a{font-size:12px}
- .hero{padding:45px 6%}
+ .hero{padding:42px 6%}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
  .poster{height:190px}
+ .form-grid{grid-template-columns:1fr}
+ .full{grid-column:auto}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -70,8 +93,107 @@ footer{text-align:center;padding:30px;color:#777;background:#11151d;margin-top:3
   <a href="#movies">الأفلام</a>
   <a href="#series">المسلسلات</a>
   <a href="#favorites">المفضلة</a>
+  <button class="admin-button" onclick="toggleAdmin()">لوحة التحكم</button>
  </nav>
 </header>
+
+<div class="admin-panel" id="adminPanel">
+ <div class="admin-box">
+  <h2>⚙️ لوحة تحكم CINEMA PLUS</h2>
+
+  <div id="loginArea">
+   <p>تسجيل دخول مدير الموقع</p>
+   <div class="field">
+    <label>البريد الإلكتروني</label>
+    <input id="loginEmail" type="email" placeholder="البريد الإلكتروني">
+   </div>
+   <div class="field">
+    <label>كلمة المرور</label>
+    <input id="loginPassword" type="password" placeholder="كلمة المرور">
+   </div>
+   <button class="primary" onclick="login()">تسجيل الدخول</button>
+   <div class="message" id="loginMessage">سجّل الدخول بحساب الأدمن الذي أنشأته في Supabase.</div>
+  </div>
+
+  <div id="editorArea">
+   <div class="message" id="adminWelcome">أنت مسجل الدخول كمدير للموقع.</div>
+
+   <h3 id="formTitle">إضافة فيلم أو مسلسل جديد</h3>
+
+   <input type="hidden" id="editId">
+
+   <div class="form-grid">
+    <div class="field">
+     <label>اسم الفيلم أو المسلسل</label>
+     <input id="itemTitle" placeholder="اكتب الاسم">
+    </div>
+
+    <div class="field">
+     <label>النوع</label>
+     <select id="itemType">
+      <option value="فيلم">فيلم</option>
+      <option value="مسلسل">مسلسل</option>
+     </select>
+    </div>
+
+    <div class="field">
+     <label>سنة الإنتاج</label>
+     <input id="itemYear" type="number" placeholder="2026">
+    </div>
+
+    <div class="field">
+     <label>التصنيف</label>
+     <input id="itemGenre" placeholder="كوميديا، دراما، أكشن...">
+    </div>
+
+    <div class="field">
+     <label>التقييم (اختياري)</label>
+     <input id="itemRating" type="number" min="0" max="10" step="0.1" placeholder="مثال: 8.5">
+    </div>
+
+    <div class="field">
+     <label>رابط البوستر (اختياري)</label>
+     <input id="itemPosterUrl" type="url" placeholder="https://...">
+    </div>
+
+    <div class="field full">
+     <label>رفع صورة البوستر من جهازك (اختياري)</label>
+     <input id="itemPosterFile" type="file" accept="image/png,image/jpeg,image/webp">
+     <div class="small">الحد الأقصى 5 ميجابايت. استخدم صورًا تملك حق استخدامها.</div>
+    </div>
+
+    <div class="field full">
+     <label>وصف العمل</label>
+     <textarea id="itemDescription" placeholder="اكتب قصة الفيلم أو المسلسل..."></textarea>
+    </div>
+
+    <div class="field full">
+     <label>رابط المشاهدة الرسمي (اختياري)</label>
+     <input id="itemWatch" type="url" placeholder="https://...">
+    </div>
+
+    <div class="field full">
+     <label>رابط الإعلان التشويقي الرسمي (اختياري)</label>
+     <input id="itemTrailer" type="url" placeholder="https://...">
+    </div>
+   </div>
+
+   <div class="admin-actions">
+    <button class="primary" onclick="saveItem()">حفظ العمل</button>
+    <button class="secondary" onclick="resetForm()">إلغاء التعديل</button>
+    <button class="secondary" onclick="loadItems()">تحديث القائمة</button>
+    <button class="danger" onclick="logout()">تسجيل الخروج</button>
+   </div>
+
+   <div class="message" id="adminMessage">يمكنك إضافة عمل جديد أو اختيار عمل من القائمة لتعديله.</div>
+
+   <div class="admin-list">
+    <h3>الأعمال الموجودة</h3>
+    <div id="adminItems"></div>
+   </div>
+  </div>
+ </div>
+</div>
 
 <div class="hero" id="home">
  <h1>عالم السينما <strong>المصرية</strong></h1>
@@ -89,9 +211,7 @@ footer{text-align:center;padding:30px;color:#777;background:#11151d;margin-top:3
  <button onclick="setFilter('series',this)">مسلسلات</button>
 </div>
 
-<div class="ad-space" id="ad-top">
- مساحة إعلانية
-</div>
+<div class="ad-space">مساحة إعلانية</div>
 
 <section id="movies">
  <h2 class="section-title">🎬 <span>الأفلام المصرية</span></h2>
@@ -108,9 +228,7 @@ footer{text-align:center;padding:30px;color:#777;background:#11151d;margin-top:3
  <div class="grid" id="favoriteList"></div>
 </section>
 
-<div class="ad-space" id="ad-bottom">
- مساحة إعلانية
-</div>
+<div class="ad-space">مساحة إعلانية</div>
 
 <div class="status" id="status">جاري تحميل المحتوى...</div>
 
@@ -128,10 +246,20 @@ footer{text-align:center;padding:30px;color:#777;background:#11151d;margin-top:3
  CINEMA PLUS © 2026
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+/* إعدادات Supabase القديمة */
+const SUPABASE_URL = "https://pffdcexzzgtfglrpemmy.supabase.co";
+const SUPABASE_KEY = "sb_publishable_KUo_9Oq0udbh1Nv4PhI6Pw_sehbJOnS";
+const ADMIN_UID = "592977b3-8ae8-4a7f-bea7-44be202f7e1c";
+const BUCKET = "posters";
+
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
 let items=[];
 let filter="الكل";
 let favorites=[];
+let currentUser=null;
 
 try{
  favorites=JSON.parse(localStorage.getItem("cinemaFavs")||"[]");
@@ -146,38 +274,104 @@ function safeText(value){
 
 function validUrl(value){
  try{
-  const url=new URL(value);
-  return url.protocol==="https:"?url.href:"";
+  const u=new URL(value);
+  return u.protocol==="https:"?u.href:"";
  }catch(e){return "";}
 }
 
-async function loadMovies(){
- const status=document.getElementById("status");
+function uiType(type){
+ return type==="فيلم"||type==="movie"?"movie":"series";
+}
+
+function dbType(type){
+ return type==="movie"?"فيلم":"مسلسل";
+}
+
+function showMessage(id,message){
+ document.getElementById(id).textContent=message;
+}
+
+function toggleAdmin(){
+ const panel=document.getElementById("adminPanel");
+ panel.style.display=panel.style.display==="block"?"none":"block";
+ panel.scrollIntoView({behavior:"smooth"});
+}
+
+async function getPosterUrl(path){
+ if(!path)return "";
+ if(path.startsWith("http://")||path.startsWith("https://"))return validUrl(path);
  try{
-  const response=await fetch("./movies.json");
-  if(!response.ok) throw new Error("تعذر تحميل قاعدة البيانات");
-  const data=await response.json();
-  items=[...(data.movies||[]),...(data.series||[])];
-  status.textContent="تم تحميل "+items.length+" عمل بنجاح.";
+  const {data,error}=await db.storage.from(BUCKET).createSignedUrl(path,3600);
+  if(error)return "";
+  return data.signedUrl;
+ }catch(e){return "";}
+}
+
+async function loadItems(){
+ const status=document.getElementById("status");
+ status.textContent="جاري تحميل الأعمال...";
+
+ try{
+  const {data,error}=await db.from("movies").select("*").order("created_at",{ascending:false});
+  if(error)throw error;
+
+  items=await Promise.all((data||[]).map(async row=>{
+   return {
+    id:row.id,
+    title:row.title,
+    description:row.description||"",
+    year:row.year||"",
+    type:uiType(row.type),
+    genre:row.category||"",
+    rating:row.rating,
+    poster_path:row.poster_url||"",
+    poster_url:await getPosterUrl(row.poster_url||""),
+    watch_url:"",
+    trailer_url:""
+   };
+  }));
+
+  if(items.length===0){
+   await loadFallback();
+   status.textContent="لا توجد أعمال في قاعدة البيانات حتى الآن. يتم عرض البيانات التجريبية إن وجدت.";
+  }else{
+   status.textContent="تم تحميل "+items.length+" عمل بنجاح.";
+  }
+
   render();
+  if(currentUser)renderAdminList();
+
  }catch(error){
-  status.textContent="تعذر تحميل البيانات. تأكد من وجود ملف movies.json بجانب index.html.";
   console.error(error);
+  status.textContent="تعذر الاتصال بقاعدة البيانات: "+(error.message||"تحقق من إعدادات Supabase.");
  }
 }
 
-function posterContent(item){
- const image=validUrl(item.poster_url||item.poster);
- if(image){
-  return `<img src="${safeText(image)}" alt="${safeText(item.title)}" loading="lazy">`;
+async function loadFallback(){
+ try{
+  const response=await fetch("./movies.json");
+  if(!response.ok)throw new Error("No JSON");
+  const data=await response.json();
+  const all=[...(data.movies||[]),...(data.series||[])];
+  items=all.map(x=>({
+   ...x,
+   poster_path:x.poster_url||"",
+   poster_url:validUrl(x.poster_url||""),
+   watch_url:validUrl(x.watch_url||x.official_url||""),
+   trailer_url:validUrl(x.trailer_url||"")
+  }));
+ }catch(e){
+  items=[];
  }
- return safeText(item.title);
 }
 
 function card(item){
  const saved=favorites.includes(item.id);
+ const image=validUrl(item.poster_url);
  return `<article class="card">
- <div class="poster" onclick="openDetails(${JSON.stringify(item.id)})">${posterContent(item)}</div>
+ <div class="poster" onclick="openDetails(${JSON.stringify(item.id)})">
+ ${image?`<img src="${safeText(image)}" alt="${safeText(item.title)}" loading="lazy">`:safeText(item.title)}
+ </div>
  <div class="info">
  <h3 onclick="openDetails(${JSON.stringify(item.id)})">${safeText(item.title)}</h3>
  <div class="meta">
@@ -192,9 +386,8 @@ function render(){
  const q=document.getElementById("search").value.trim().toLowerCase();
  const filtered=items.filter(x=>{
   const matchesFilter=filter==="الكل"||x.type===filter;
-  const title=String(x.title||"").toLowerCase();
-  const genre=String(x.genre||"").toLowerCase();
-  const matchesSearch=title.includes(q)||genre.includes(q);
+  const matchesSearch=String(x.title||"").toLowerCase().includes(q)||
+  String(x.genre||"").toLowerCase().includes(q);
   return matchesFilter&&matchesSearch;
  });
 
@@ -228,18 +421,18 @@ function openDetails(id){
  const x=items.find(item=>String(item.id)===String(id));
  if(!x)return;
 
- const image=validUrl(x.poster_url||x.poster);
- const watch=validUrl(x.watch_url||x.official_url);
+ const image=validUrl(x.poster_url);
+ const watch=validUrl(x.watch_url);
  const trailer=validUrl(x.trailer_url);
 
  document.getElementById("details").innerHTML=`
  <h2 class="details-title">${safeText(x.title)}</h2>
  ${image?`<img class="details-poster" src="${safeText(image)}" alt="${safeText(x.title)}">`:""}
  <div class="details-meta">
-  <span class="tag">${x.type==="movie"?"فيلم":"مسلسل"}</span>
-  <span class="tag">السنة: ${safeText(x.year||"غير محددة")}</span>
-  <span class="tag">التصنيف: ${safeText(x.genre||"غير محدد")}</span>
-  ${x.rating?`<span class="tag">⭐ ${safeText(x.rating)}</span>`:""}
+ <span class="tag">${x.type==="movie"?"فيلم":"مسلسل"}</span>
+ <span class="tag">السنة: ${safeText(x.year||"غير محددة")}</span>
+ <span class="tag">التصنيف: ${safeText(x.genre||"غير محدد")}</span>
+ ${x.rating!==null&&x.rating!==undefined?`<span class="tag">⭐ ${safeText(x.rating)}</span>`:""}
  </div>
  <h3>قصة العمل</h3>
  <p class="details-text">${safeText(x.description||"لا توجد تفاصيل إضافية حاليًا.")}</p>
@@ -253,11 +446,255 @@ function closeModal(){
  document.getElementById("modal").style.display="none";
 }
 
+/* تسجيل الدخول */
+async function login(){
+ const email=document.getElementById("loginEmail").value.trim();
+ const password=document.getElementById("loginPassword").value;
+
+ if(!email||!password){
+  showMessage("loginMessage","اكتب البريد الإلكتروني وكلمة المرور.");
+  return;
+ }
+
+ showMessage("loginMessage","جاري تسجيل الدخول...");
+
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+
+ if(error){
+  showMessage("loginMessage","فشل تسجيل الدخول: "+error.message);
+  return;
+ }
+
+ if(data.user.id!==ADMIN_UID){
+  await db.auth.signOut();
+  showMessage("loginMessage","هذا الحساب ليس حساب مدير الموقع.");
+  return;
+ }
+
+ currentUser=data.user;
+ showAdmin();
+ await loadItems();
+}
+
+function showAdmin(){
+ document.getElementById("loginArea").style.display="none";
+ document.getElementById("editorArea").style.display="block";
+ document.getElementById("adminWelcome").textContent="تم تسجيل الدخول بنجاح: "+(currentUser.email||"مدير الموقع");
+ renderAdminList();
+}
+
+async function logout(){
+ await db.auth.signOut();
+ currentUser=null;
+ document.getElementById("editorArea").style.display="none";
+ document.getElementById("loginArea").style.display="block";
+ resetForm();
+ showMessage("loginMessage","تم تسجيل الخروج.");
+}
+
+function resetForm(){
+ document.getElementById("editId").value="";
+ document.getElementById("itemTitle").value="";
+ document.getElementById("itemType").value="فيلم";
+ document.getElementById("itemYear").value="";
+ document.getElementById("itemGenre").value="";
+ document.getElementById("itemRating").value="";
+ document.getElementById("itemPosterUrl").value="";
+ document.getElementById("itemPosterFile").value="";
+ document.getElementById("itemDescription").value="";
+ document.getElementById("itemWatch").value="";
+ document.getElementById("itemTrailer").value="";
+ document.getElementById("formTitle").textContent="إضافة فيلم أو مسلسل جديد";
+}
+
+async function saveItem(){
+ if(!currentUser||currentUser.id!==ADMIN_UID){
+  showMessage("adminMessage","سجّل الدخول بحساب المدير أولًا.");
+  return;
+ }
+
+ const title=document.getElementById("itemTitle").value.trim();
+ const year=document.getElementById("itemYear").value;
+ const description=document.getElementById("itemDescription").value.trim();
+ const genre=document.getElementById("itemGenre").value.trim();
+ const ratingValue=document.getElementById("itemRating").value;
+ const posterUrl=validUrl(document.getElementById("itemPosterUrl").value.trim());
+ const watch=validUrl(document.getElementById("itemWatch").value.trim());
+ const trailer=validUrl(document.getElementById("itemTrailer").value.trim());
+ const type=document.getElementById("itemType").value;
+ const editId=document.getElementById("editId").value;
+ const file=document.getElementById("itemPosterFile").files[0];
+
+ if(!title||!year){
+  showMessage("adminMessage","اكتب اسم العمل وسنة الإنتاج.");
+  return;
+ }
+
+ if(ratingValue!==""&&(Number(ratingValue)<0||Number(ratingValue)>10)){
+  showMessage("adminMessage","التقييم يجب أن يكون من 0 إلى 10.");
+  return;
+ }
+
+ if(file&&file.size>5*1024*1024){
+  showMessage("adminMessage","حجم الصورة أكبر من 5 ميجابايت.");
+  return;
+ }
+
+ if(file&&!["image/jpeg","image/png","image/webp"].includes(file.type)){
+  showMessage("adminMessage","صيغة الصورة يجب أن تكون JPG أو PNG أو WEBP.");
+  return;
+ }
+
+ showMessage("adminMessage","جاري حفظ العمل...");
+
+ let oldItem=editId?items.find(x=>String(x.id)===String(editId)):null;
+ let storedPoster=oldItem?oldItem.poster_path:"";
+
+ try{
+  if(file){
+   const extension=file.name.split(".").pop().toLowerCase();
+   const path=crypto.randomUUID()+"."+extension;
+   const {error:uploadError}=await db.storage.from(BUCKET).upload(path,file,{
+    upsert:false,
+    contentType:file.type
+   });
+   if(uploadError)throw uploadError;
+   storedPoster=path;
+  }else if(posterUrl){
+   storedPoster=posterUrl;
+  }
+
+  const payload={
+   title:title,
+   description:description,
+   year:Number(year),
+   type:type,
+   category:genre||null,
+   poster_url:storedPoster||null,
+   rating:ratingValue===""?null:Number(ratingValue)
+  };
+
+  let result;
+
+  if(editId){
+   result=await db.from("movies").update(payload).eq("id",editId).select();
+  }else{
+   result=await db.from("movies").insert(payload).select();
+  }
+
+  if(result.error)throw result.error;
+
+  if(file&&oldItem&&oldItem.poster_path&&oldItem.poster_path!==storedPoster&&!oldItem.poster_path.startsWith("http")){
+   await db.storage.from(BUCKET).remove([oldItem.poster_path]);
+  }
+
+  showMessage("adminMessage","تم حفظ العمل بنجاح. جاري تحديث الموقع...");
+  resetForm();
+  await loadItems();
+
+ }catch(error){
+  console.error(error);
+  showMessage("adminMessage","لم يتم الحفظ: "+(error.message||"حدث خطأ. راجع صلاحيات Supabase."));
+ }
+}
+
+function renderAdminList(){
+ if(!currentUser)return;
+
+ const box=document.getElementById("adminItems");
+ if(!items.length){
+  box.innerHTML="<p class='small'>لا توجد أعمال حاليًا.</p>";
+  return;
+ }
+
+ box.innerHTML=items.map(x=>`
+ <div class="admin-row">
+  <div>
+   <strong>${safeText(x.title)}</strong>
+   <div class="small">${x.type==="movie"?"فيلم":"مسلسل"} — ${safeText(x.year||"")}</div>
+  </div>
+  <div class="admin-actions">
+   <button class="secondary" onclick="editItem(${JSON.stringify(x.id)})">تعديل</button>
+   <button class="danger" onclick="deleteItem(${JSON.stringify(x.id)})">حذف</button>
+  </div>
+ </div>`).join("");
+}
+
+function editItem(id){
+ const x=items.find(item=>String(item.id)===String(id));
+ if(!x)return;
+
+ document.getElementById("editId").value=x.id;
+ document.getElementById("itemTitle").value=x.title||"";
+ document.getElementById("itemType").value=dbType(x.type);
+ document.getElementById("itemYear").value=x.year||"";
+ document.getElementById("itemGenre").value=x.genre||"";
+ document.getElementById("itemRating").value=x.rating??"";
+ document.getElementById("itemPosterUrl").value=x.poster_path&&x.poster_path.startsWith("http")?x.poster_path:"";
+ document.getElementById("itemPosterFile").value="";
+ document.getElementById("itemDescription").value=x.description||"";
+ document.getElementById("itemWatch").value=x.watch_url||"";
+ document.getElementById("itemTrailer").value=x.trailer_url||"";
+ document.getElementById("formTitle").textContent="تعديل: "+x.title;
+ document.getElementById("adminPanel").scrollIntoView({behavior:"smooth"});
+ showMessage("adminMessage","أنت تعدّل الآن: "+x.title);
+}
+
+async function deleteItem(id){
+ if(!currentUser||currentUser.id!==ADMIN_UID)return;
+ const x=items.find(item=>String(item.id)===String(id));
+ if(!x)return;
+
+ if(!confirm("هل أنت متأكد أنك تريد حذف "+x.title+"؟"))return;
+
+ showMessage("adminMessage","جاري حذف العمل...");
+
+ try{
+  const {error}=await db.from("movies").delete().eq("id",id);
+  if(error)throw error;
+
+  if(x.poster_path&&!x.poster_path.startsWith("http")){
+   const {error:storageError}=await db.storage.from(BUCKET).remove([x.poster_path]);
+   if(storageError)console.warn(storageError);
+  }
+
+  showMessage("adminMessage","تم حذف العمل.");
+  await loadItems();
+
+ }catch(error){
+  showMessage("adminMessage","تعذر الحذف: "+(error.message||"حدث خطأ."));
+ }
+}
+
+async function init(){
+ document.getElementById("loginArea").style.display="block";
+
+ const {data}=await db.auth.getSession();
+ if(data.session&&data.session.user){
+  if(data.session.user.id===ADMIN_UID){
+   currentUser=data.session.user;
+   showAdmin();
+  }else{
+   await db.auth.signOut();
+  }
+ }
+
+ await loadItems();
+}
+
 document.addEventListener("keydown",function(e){
  if(e.key==="Escape")closeModal();
 });
 
-loadMovies();
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==="SIGNED_OUT"){
+  currentUser=null;
+  document.getElementById("editorArea").style.display="none";
+  document.getElementById("loginArea").style.display="block";
+ }
+});
+
+init();
 </script>
 </body>
 </html>
