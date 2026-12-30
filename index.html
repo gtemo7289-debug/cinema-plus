@@ -79,6 +79,7 @@ footer{text-align:center;padding:36px 20px;color:#8b8e97;background:#0c0f14;marg
 .details-poster{width:100%;height:245px;object-fit:cover;border-radius:2px;margin:12px 0}.details-title{color:var(--gold);font-size:25px}.details-text{color:#d2d0cb;line-height:2;font-size:14px}
 .details-meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.tag{background:#252b35;padding:7px 11px;border-radius:2px;color:#e3c17b;font-size:12px}
 .action{display:block;text-align:center;text-decoration:none;padding:14px;border-radius:2px;margin-top:12px;font-weight:bold}.watch{background:var(--gold);color:#17120a}.trailer{background:#28313e;color:#fff}
+.video-frame{width:100%;aspect-ratio:16/9;background:#000;border:1px solid #d9ad5a55;margin:18px 0;overflow:hidden}.video-frame iframe{width:100%;height:100%;border:0;display:block}
 .admin-panel{display:none;padding:28px 5%;background:#0e1117;border-bottom:1px solid var(--stroke)}.admin-box{max-width:900px;margin:auto;background:#141922;border:1px solid #343943;padding:22px;border-radius:4px}.admin-box h2{color:var(--gold)}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin-bottom:13px}.field label{display:block;margin-bottom:7px;color:#ccc;font-size:13px}.full{grid-column:1/-1}
 .secondary{background:#29313d;color:#fff;border:1px solid #424956;border-radius:3px;padding:11px 15px}.danger{background:#7d2929;color:white;border:0;border-radius:3px;padding:9px 12px}
@@ -161,9 +162,9 @@ footer{text-align:center;padding:36px 20px;color:#8b8e97;background:#0c0f14;marg
      <div class="small">الحد الأقصى 5 ميجابايت. استخدم صورًا تملك حق استخدامها.</div>
     </div>
     <div class="field full">
-     <label>رابط مشاهدة الفيلم أو المسلسل</label>
-     <input id="itemWatchUrl" type="url" inputmode="url" placeholder="الصق رابط المشاهدة هنا https://...">
-     <div class="small">هذا الرابط سيُظهر زر «شاهد الآن» على بطاقة العمل وداخل صفحة التفاصيل. استخدم مصدرًا رسميًا أو مرخّصًا.</div>
+     <label>رابط المشاهدة</label>
+     <input id="itemWatchUrl" type="url" placeholder="https://...">
+     <div class="small">أضف رابطًا لمصدر مشاهدة رسمي أو مرخّص تملك حق مشاركته.</div>
     </div>
     <div class="field full">
      <label>رابط الإعلان التشويقي (اختياري)</label>
@@ -338,6 +339,22 @@ function validUrl(value){
  }catch(e){return "";}
 }
 
+function youtubeEmbedUrl(value){
+ try{
+  const u=new URL(value);
+  if(u.protocol!=="https:")return "";
+  const host=u.hostname.toLowerCase();
+  let id="";
+  if(["youtube.com","www.youtube.com","m.youtube.com","music.youtube.com"].includes(host)){
+   if(u.pathname==="/watch")id=u.searchParams.get("v")||"";
+   else if(/^\/(shorts|embed)\/[^/]+/.test(u.pathname))id=u.pathname.split("/")[2]||"";
+  }else if(host==="youtu.be"){
+   id=u.pathname.split("/").filter(Boolean)[0]||"";
+  }else return "";
+  return /^[a-zA-Z0-9_-]{11}$/.test(id)?"https://www.youtube-nocookie.com/embed/"+id:"";
+ }catch(e){return "";}
+}
+
 function uiType(type){
  return type==="فيلم"||type==="movie"?"movie":"series";
 }
@@ -447,11 +464,10 @@ function card(item){
  <span>${item.type==="movie"?"فيلم":"مسلسل"}</span>
  <span>${safeText(item.year||"")}</span>
  </div>
- ${validUrl(item.watch_url)?`<a class="action watch" href="${safeText(validUrl(item.watch_url))}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">▶ شاهد الآن</a>`:`<button class="secondary" type="button" onclick="openDetails(${JSON.stringify(item.id)})">التفاصيل</button>`}
+ <button class="secondary" type="button" onclick="openDetails(${JSON.stringify(item.id)})">${validUrl(item.watch_url)?"▶ شاهد الآن":"التفاصيل"}</button>
  <button class="fav ${saved?'saved':''}" onclick="toggleFav(${JSON.stringify(item.id)})">${saved?'♥ في المفضلة':'♡ أضف للمفضلة'}</button>
  </div></article>`;
 }
-
 function render(){
  const q=document.getElementById("search").value.trim().toLowerCase();
  const filtered=items.filter(x=>
@@ -486,6 +502,10 @@ function openDetails(id){
  const x=items.find(item=>String(item.id)===String(id));
  if(!x)return;
  const image=validUrl(x.poster_url);
+ const watchUrl=validUrl(x.watch_url);
+ const trailerUrl=validUrl(x.trailer_url);
+ const watchEmbed=youtubeEmbedUrl(watchUrl);
+ const trailerEmbed=youtubeEmbedUrl(trailerUrl);
 
  document.getElementById("details").innerHTML=`
  <h2 class="details-title">${safeText(x.title)}</h2>
@@ -498,12 +518,19 @@ function openDetails(id){
  </div>
  <h3>قصة العمل</h3>
  <p class="details-text">${safeText(x.description||"لا توجد تفاصيل إضافية حاليًا.")}</p>
- ${validUrl(x.watch_url)?`<a class="action watch" href="${safeText(validUrl(x.watch_url))}" target="_blank" rel="noopener noreferrer">▶ شاهد الآن</a>`:`<p class="details-text">رابط المشاهدة غير متوفر حاليًا.</p>`}
- ${validUrl(x.trailer_url)?`<a class="action trailer" href="${safeText(validUrl(x.trailer_url))}" target="_blank" rel="noopener noreferrer">▷ شاهد الإعلان التشويقي</a>`:""}
+ <h3>🎬 مشاهدة العمل</h3>
+ ${watchEmbed?`
+ <div class="video-frame"><iframe src="${safeText(watchEmbed)}" title="${safeText(x.title)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+ `:watchUrl?`
+ <a class="action watch" href="${safeText(watchUrl)}" target="_blank" rel="noopener noreferrer">▶ افتح مصدر المشاهدة</a>
+ `:`<p class="details-text">رابط المشاهدة غير متوفر حاليًا.</p>`}
+ ${trailerEmbed?`
+ <h3>▷ الإعلان التشويقي</h3>
+ <div class="video-frame"><iframe src="${safeText(trailerEmbed)}" title="الإعلان التشويقي" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+ `:trailerUrl?`<a class="action trailer" href="${safeText(trailerUrl)}" target="_blank" rel="noopener noreferrer">▷ شاهد الإعلان التشويقي</a>`:""}
  `;
  document.getElementById("modal").style.display="flex";
 }
-
 function closeModal(){
  document.getElementById("modal").style.display="none";
 }
