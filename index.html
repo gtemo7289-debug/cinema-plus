@@ -161,15 +161,6 @@ footer{text-align:center;padding:36px 20px;color:#8b8e97;background:#0c0f14;marg
      <div class="small">الحد الأقصى 5 ميجابايت. استخدم صورًا تملك حق استخدامها.</div>
     </div>
     <div class="field full">
-     <label>رابط المشاهدة</label>
-     <input id="itemWatchUrl" type="url" placeholder="https://...">
-     <div class="small">أضف رابطًا لمصدر مشاهدة رسمي أو مرخّص تملك حق مشاركته.</div>
-    </div>
-    <div class="field full">
-     <label>رابط الإعلان التشويقي (اختياري)</label>
-     <input id="itemTrailerUrl" type="url" placeholder="https://...">
-    </div>
-    <div class="field full">
      <label>وصف العمل</label>
      <textarea id="itemDescription" placeholder="اكتب وصف العمل..."></textarea>
     </div>
@@ -399,9 +390,7 @@ async function loadItems(){
    genre:row.category||"",
    rating:row.rating,
    poster_path:row.poster_url||"",
-   poster_url:await getPosterUrl(row.poster_url||""),
-   watch_url:validUrl(row.watch_url||""),
-   trailer_url:validUrl(row.trailer_url||"")
+   poster_url:await getPosterUrl(row.poster_url||"")
   })));
 
   if(items.length===0){
@@ -497,8 +486,7 @@ function openDetails(id){
  </div>
  <h3>قصة العمل</h3>
  <p class="details-text">${safeText(x.description||"لا توجد تفاصيل إضافية حاليًا.")}</p>
- ${validUrl(x.watch_url)?`<a class="action watch" href="${safeText(validUrl(x.watch_url))}" target="_blank" rel="noopener noreferrer">▶ شاهد الآن</a>`:`<p class="details-text">رابط المشاهدة غير متوفر حاليًا.</p>`}
- ${validUrl(x.trailer_url)?`<a class="action trailer" href="${safeText(validUrl(x.trailer_url))}" target="_blank" rel="noopener noreferrer">▷ شاهد الإعلان التشويقي</a>`:""}
+ <p class="details-text">رابط المشاهدة الرسمي غير متوفر حاليًا.</p>
  `;
  document.getElementById("modal").style.display="flex";
 }
@@ -552,7 +540,7 @@ async function logout(){
 }
 
 function resetForm(){
- ["editId","itemTitle","itemYear","itemGenre","itemRating","itemPosterUrl","itemWatchUrl","itemTrailerUrl","itemDescription"].forEach(id=>{
+ ["editId","itemTitle","itemYear","itemGenre","itemRating","itemPosterUrl","itemDescription"].forEach(id=>{
   document.getElementById(id).value="";
  });
  document.getElementById("itemType").value="فيلم";
@@ -572,8 +560,6 @@ async function saveItem(){
  const genre=document.getElementById("itemGenre").value.trim();
  const ratingValue=document.getElementById("itemRating").value;
  const posterUrl=validUrl(document.getElementById("itemPosterUrl").value.trim());
- const watchUrl=validUrl(document.getElementById("itemWatchUrl").value.trim());
- const trailerUrl=validUrl(document.getElementById("itemTrailerUrl").value.trim());
  const type=document.getElementById("itemType").value;
  const editId=document.getElementById("editId").value;
  const file=document.getElementById("itemPosterFile").files[0];
@@ -617,9 +603,7 @@ async function saveItem(){
    type,
    category:genre||null,
    poster_url:storedPoster||null,
-   rating:ratingValue===""?null:Number(ratingValue),
-   watch_url:watchUrl||null,
-   trailer_url:trailerUrl||null
+   rating:ratingValue===""?null:Number(ratingValue)
   };
 
   const result=editId
@@ -674,8 +658,6 @@ function editItem(id){
  document.getElementById("itemRating").value=x.rating??"";
  document.getElementById("itemPosterUrl").value=x.poster_path&&x.poster_path.startsWith("http")?x.poster_path:"";
  document.getElementById("itemPosterFile").value="";
- document.getElementById("itemWatchUrl").value=x.watch_url||"";
- document.getElementById("itemTrailerUrl").value=x.trailer_url||"";
  document.getElementById("itemDescription").value=x.description||"";
  document.getElementById("formTitle").textContent="تعديل: "+x.title;
  document.getElementById("adminPanel").scrollIntoView({behavior:"smooth"});
